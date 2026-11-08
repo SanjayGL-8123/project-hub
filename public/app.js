@@ -1,11 +1,11 @@
 // ============================================================
-//  SPVM3 Project Hub  –  Client Application Logic
-//  Author: Sanjay G L (SPVM3 Tech Solution)
-//  Contact: WhatsApp +91 8123981877 | spvm3techsolution@gmail.com
+//  Sanjay Project Hub  –  Client Application Logic
+//  Author: Sanjay G L (Sanjay Project Hub)
+//  Contact: WhatsApp +91 8123981877 | sanjaygl3006@gmail.com
 // ============================================================
 
 const WHATSAPP_NUMBER = "918123981877";
-const CONTACT_EMAIL   = "spvm3techsolution@gmail.com";
+const CONTACT_EMAIL   = "sanjaygl3006@gmail.com";
 
 // Auto-detect API base (works on Vercel serverless, local Express, or file://)
 const API = (typeof location !== 'undefined' && location.protocol === 'file:') ? 'http://localhost:3000' : '';
@@ -36,9 +36,25 @@ async function apiFetch(path, options = {}) {
 }
 
 // ── Categorize a Project ─────────────────────────────────────
+const catLabels = {
+  fullstack: '💻 Full-Stack',
+  ai: '🤖 AI/ML',
+  cyber: '🛡️ Cyber',
+  react: '⚛️ React/TS',
+  python: '🐍 Python',
+  mobile: '📱 Mobile',
+  tools: '🛠️ Tool'
+};
+
 function getProjectCategory(p) {
   const text = `${p.name} ${p.description} ${p.frontend} ${p.backend} ${p.db_used}`.toLowerCase();
   const cats = [];
+  const hasFe = p.frontend && p.frontend !== 'N/A' && p.frontend !== 'None';
+  const hasBe = p.backend && p.backend !== 'N/A' && p.backend !== 'None' && !p.backend.includes('client-side only');
+
+  if ((hasFe && hasBe) || /\b(full-stack|fullstack|rest api|mern|crud|portal|dashboard|platform|billing|marketplace)\b/i.test(text)) {
+    cats.push('fullstack');
+  }
   if (/\b(ai|ml|yolo|cnn|ocr|deep learning|machine learning|model|classifier|classification|detection|recognition|nlp|vision|fraud)\b/i.test(text)) {
     cats.push('ai');
   }
@@ -118,7 +134,11 @@ function applyFiltersAndRender() {
     return;
   }
 
-  box.innerHTML = filtered.map(p => `
+  box.innerHTML = filtered.map(p => {
+    const cats = getProjectCategory(p);
+    const catBadges = cats.map(c => `<span class="cat-pill cat-${c}">${catLabels[c] || c}</span>`).join(' ');
+
+    return `
     <article class="card" data-id="${p.id}" tabindex="0">
       <div class="card-top">
         <span class="card-id">#${p.id}</span>
@@ -126,6 +146,10 @@ function applyFiltersAndRender() {
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-lbl">Copy</span>
         </button>
+      </div>
+
+      <div class="card-categories" aria-label="Project categories">
+        ${catBadges}
       </div>
 
       <h3 class="card-title">${escapeHtml(p.name)}</h3>
@@ -148,20 +172,21 @@ function applyFiltersAndRender() {
         </button>
       </div>
     </article>
-  `).join('');
+  `;
+  }).join('');
 }
 
 // ── Contact Actions ──────────────────────────────────────────
 function contactWhatsApp(id, name) {
   logContact(id, 'whatsapp');
-  const msg = encodeURIComponent(`Hi Sanjay, I am interested in your project: "${name}" (#${id}) from SPVM3 Project Hub.`);
+  const msg = encodeURIComponent(`Hi Sanjay, I am interested in your project: "${name}" (#${id}) from Sanjay Project Hub.`);
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
 }
 
 function contactEmail(id, name) {
   logContact(id, 'email');
   const subject = encodeURIComponent(`Inquiry for project: ${name} (#${id})`);
-  const body    = encodeURIComponent(`Hi Sanjay,\n\nI am interested in your project "${name}" (#${id}) on SPVM3 Project Hub.\nPlease share the source code details, setup instructions, and pricing.\n\nThank you!`);
+  const body    = encodeURIComponent(`Hi Sanjay,\n\nI am interested in your project "${name}" (#${id}) on Sanjay Project Hub.\nPlease share the source code details, setup instructions, and pricing.\n\nThank you!`);
   window.open(`https://mail.google.com/mail/?view=cm&to=${CONTACT_EMAIL}&su=${subject}&body=${body}`, '_blank', 'noopener,noreferrer');
 }
 
@@ -309,7 +334,7 @@ const POLICIES = {
     title: 'Privacy Policy',
     body: `
       <h4>Information We Collect</h4>
-      <p>SPVM3 Tech Solution respects your privacy. We only store essential browser preferences locally on your machine (such as your chosen light/dark theme and cookie acknowledgment). We do not collect personal browsing history or sell your personal data to third parties.</p>
+      <p>Sanjay Project Hub respects your privacy. We only store essential browser preferences locally on your machine (such as your chosen light/dark theme and cookie acknowledgment). We do not collect personal browsing history or sell your personal data to third parties.</p>
       <h4>Direct Communication</h4>
       <p>When you contact us through WhatsApp or Email, your message and contact details are used solely to fulfill your project inquiry, provide technical consultation, and deliver software updates.</p>
       <h4>Third-Party Services</h4>
@@ -320,9 +345,9 @@ const POLICIES = {
     title: 'Terms of Service',
     body: `
       <h4>Software Licensing</h4>
-      <p>All software solutions, repositories, and documentation available through SPVM3 Project Hub are authored and maintained by SPVM3 Tech Solution and Sanjay G L.</p>
+      <p>All software solutions, repositories, and documentation available through Sanjay Project Hub are authored and maintained by Sanjay Project Hub and Sanjay G L.</p>
       <h4>Permitted Use</h4>
-      <p>Source code acquired from SPVM3 Project Hub is delivered for educational, personal, research, or agreed commercial deployment purposes as specified during consultation.</p>
+      <p>Source code acquired from Sanjay Project Hub is delivered for educational, personal, research, or agreed commercial deployment purposes as specified during consultation.</p>
       <h4>Consultation & Customization</h4>
       <p>Custom software features, architecture integrations, or deployment on private infrastructure are provided under agreed terms via direct developer consultation.</p>
     `
@@ -331,7 +356,7 @@ const POLICIES = {
     title: 'Refund & Delivery Policy',
     body: `
       <h4>Pricing on Request</h4>
-      <p>Pricing is available on request via WhatsApp (+91 8123981877) or Email (spvm3techsolution@gmail.com). Source code, documentation and deployment assistance are included with every project package.</p>
+      <p>Pricing is available on request via WhatsApp (+91 8123981877) or Email (sanjaygl3006@gmail.com). Source code, documentation and deployment assistance are included with every project package.</p>
       <h4>Delivery Timeline</h4>
       <p>Delivery is provided within minutes after inquiry verification through a secure ZIP transfer or private download link.</p>
       <h4>Refunds & Support</h4>

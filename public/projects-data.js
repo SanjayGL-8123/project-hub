@@ -1,7 +1,7 @@
 // ============================================================
 //  SPVM3 Project Hub  --  Universal Project Catalog (90 Projects)
-//  Author: Sanjay G L (SPVM3 Tech Solution)
-//  Official Contact: WhatsApp +91 8123981877 | spvm3techsolution@gmail.com
+//  Author: Sanjay G L (Sanjay Project Hub)
+//  Official Contact: WhatsApp +91 8123981877 | sanjaygl3006@gmail.com
 // ============================================================
 
 const PROJECTS_DATA = [
@@ -16,7 +16,7 @@ const PROJECTS_DATA = [
   {
     "id": 2,
     "name": "Billing-Management-System-SPVM-Tech-Solution",
-    "description": "Billing and invoice management system for SPVM Tech Solution.",
+    "description": "Billing and invoice management system for Sanjay Project Hub.",
     "frontend": "HTML, CSS, JavaScript",
     "backend": "None (client-side only)",
     "db_used": "None (browser LocalStorage)"
@@ -240,7 +240,7 @@ const PROJECTS_DATA = [
   {
     "id": 30,
     "name": "SPVM3-tech-solution",
-    "description": "Company backend/website for SPVM Tech Solution.",
+    "description": "Company backend/website for Sanjay Project Hub.",
     "frontend": "HTML, CSS, JavaScript",
     "backend": "Python (Flask)",
     "db_used": "SQLite"
@@ -376,7 +376,7 @@ const PROJECTS_DATA = [
   {
     "id": 47,
     "name": "SPVM3-tech-solution-websites",
-    "description": "Collection of websites built for SPVM Tech Solution clients.",
+    "description": "Collection of websites built for Sanjay Project Hub clients.",
     "frontend": "HTML, CSS, JavaScript",
     "backend": "None (client-side only)",
     "db_used": "None"
@@ -664,7 +664,7 @@ const PROJECTS_DATA = [
   {
     "id": 83,
     "name": "spvm3-project-hub",
-    "description": "Official project showcase & catalog for SPVM3 Tech Solution, featuring 90+ student, full-stack, and AI projects with direct WhatsApp and email inquiry links.",
+    "description": "Official project showcase & catalog for Sanjay Project Hub, featuring 90+ student, full-stack, and AI projects with direct WhatsApp and email inquiry links.",
     "frontend": "Pure HTML5, CSS3, JavaScript",
     "backend": "Node.js (Serverless & Express)",
     "db_used": "None (Isomorphic JSON & SQLite/MySQL ready)"

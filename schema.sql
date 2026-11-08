@@ -1,6 +1,6 @@
 -- ============================================================
 --  SPVM3 Project Hub  --  PostgreSQL / MySQL Database Schema (90 Projects)
---  Author: Sanjay G L (SPVM3 Tech Solution)
+--  Author: Sanjay G L (Sanjay Project Hub)
 -- ============================================================
 
 CREATE TABLE IF NOT EXISTS projects (
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS contacts (
 
 INSERT INTO projects (id, name, description, frontend, backend, db_used) VALUES
   (1, 'invoice-shield-ai', 'AI-based invoice fraud and anomaly detection tool.', 'HTML, CSS, JavaScript', 'Python (Flask)', 'SQLite'),
-  (2, 'Billing-Management-System-SPVM-Tech-Solution', 'Billing and invoice management system for SPVM Tech Solution.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None (browser LocalStorage)'),
+  (2, 'Billing-Management-System-SPVM-Tech-Solution', 'Billing and invoice management system for Sanjay Project Hub.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None (browser LocalStorage)'),
   (3, 'spvm3-SentinelAI-AI-Based-Cyber-Threat-Early-Warning-Autonomous-SOC-Triage', 'AI-based cyber threat early-warning system with autonomous SOC alert triage.', 'HTML, CSS, JavaScript', 'Python (FastAPI)', 'SQLite'),
   (4, 'AI-Powered-Continuous-Cyber-Risk-Quantification-and-Investment-Optimization-Platform', 'Platform that continuously quantifies cyber risk in financial terms and optimises security investment.', 'HTML, CSS, JavaScript', 'Python (FastAPI)', 'SQLite'),
   (5, 'daily-tasks-app', 'Daily to-do and task planner web app.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None (browser LocalStorage)'),
@@ -50,7 +50,7 @@ INSERT INTO projects (id, name, description, frontend, backend, db_used) VALUES
   (27, 'smart-parking-system', 'Smart parking slot booking and management system.', 'HTML, CSS, JavaScript', 'Python (Flask)', 'SQLite'),
   (28, 'ai-paper-analyzer', 'AI tool that analyses and summarises research papers.', 'HTML, CSS, JavaScript', 'Python (FastAPI)', 'None'),
   (29, 'spvm3-quiz-app', 'Interactive quiz application.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None'),
-  (30, 'SPVM3-tech-solution', 'Company backend/website for SPVM Tech Solution.', 'HTML, CSS, JavaScript', 'Python (Flask)', 'SQLite'),
+  (30, 'SPVM3-tech-solution', 'Company backend/website for Sanjay Project Hub.', 'HTML, CSS, JavaScript', 'Python (Flask)', 'SQLite'),
   (31, 'otp-signup', 'Email/OTP-verified user signup system.', 'HTML, CSS, JavaScript', 'Python (Flask)', 'SQLite'),
   (32, 'SPVM3-code-notes', 'Web notes site for coding concepts and snippets.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None'),
   (33, 'scanner-files', 'Web tool for scanning and organising files.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None'),
@@ -67,7 +67,7 @@ INSERT INTO projects (id, name, description, frontend, backend, db_used) VALUES
   (44, 'text2img-studio', 'Text-to-image generation studio.', 'HTML, CSS, JavaScript', 'Python', 'None'),
   (45, 'DermAI-AI-Powered-Skincare-Diagnosis-App', 'AI-powered skincare diagnosis app that analyses skin images.', 'HTML, CSS, JavaScript', 'Python (Flask, deep learning)', 'None'),
   (46, 'small-project', 'Small starter web project.', 'HTML, CSS', 'None (client-side only)', 'None'),
-  (47, 'SPVM3-tech-solution-websites', 'Collection of websites built for SPVM Tech Solution clients.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None'),
+  (47, 'SPVM3-tech-solution-websites', 'Collection of websites built for Sanjay Project Hub clients.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None'),
   (48, 'sanjay-gl-website-carbon-intelligence', 'Carbon footprint / carbon intelligence website.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None'),
   (49, 'resume-analyzer', 'Resume analyser that checks resumes against keywords.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None'),
   (50, 'image-to-svg-converter', 'Converts raster images to SVG vector graphics.', 'JavaScript', 'None (client-side only)', 'None'),
@@ -103,7 +103,7 @@ INSERT INTO projects (id, name, description, frontend, backend, db_used) VALUES
   (80, 'accident-risk-predictor', 'A desktop ML application that evaluates road accident risk using Gradient Boosting and Random Forest. Features automated hazard identification, traffic safety countermeasures, scenario presets, and risk score prediction.', 'Python (Tkinter GUI)', 'Python (Gradient Boosting & Random Forest)', 'None'),
   (81, 'intership-basic-python-programs', 'Practical Python starters: from basic syntax and control flow to interactive Tkinter GUIs, OpenCV webcam streaming, audio playback, speech recognition (STT/TTS), and QR code generation.', 'Console / Python Tkinter GUI', 'Python', 'None'),
   (82, 'indian-currency-recognition', 'Real-time Indian currency note recognition and classification using MobileNetV2 and OpenCV, featuring voice feedback for visually impaired assistance.', 'Python (OpenCV GUI)', 'Python (MobileNetV2)', 'None'),
-  (83, 'spvm3-project-hub', 'Official project showcase & catalog for SPVM3 Tech Solution, featuring 90+ student, full-stack, and AI projects with direct WhatsApp and email inquiry links.', 'Pure HTML5, CSS3, JavaScript', 'Node.js (Serverless & Express)', 'None (Isomorphic JSON & SQLite/MySQL ready)'),
+  (83, 'spvm3-project-hub', 'Official project showcase & catalog for Sanjay Project Hub, featuring 90+ student, full-stack, and AI projects with direct WhatsApp and email inquiry links.', 'Pure HTML5, CSS3, JavaScript', 'Node.js (Serverless & Express)', 'None (Isomorphic JSON & SQLite/MySQL ready)'),
   (84, 'SPVM3-Local-QR-Code-Studio-', 'Local custom QR code generator studio with client-side canvas rendering, festive styling, custom color palettes, and instant PNG downloads.', 'HTML, CSS, JavaScript', 'None (client-side only)', 'None'),
   (85, 'portfolio-with-agent', 'Interactive personal portfolio website featuring an embedded AI conversational agent, modern animations, and showcase sections.', 'HTML, CSS, JavaScript', 'Node.js (Gemini AI Agent)', 'None'),
   (86, 'spvm3-scrap', 'Inventory and order management application for reusable industrial scrap. Features customer catalog browsing, cart ordering, administrative stock controls, and PostgreSQL schema.', 'JavaScript (React)', 'Node.js (Express)', 'PostgreSQL'),

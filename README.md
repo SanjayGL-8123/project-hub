@@ -1,40 +1,11 @@
-# SPVM3 Project Hub
+# Sanjay Project Hub
 
-> Official project catalog and showcase for **SPVM3 Tech Solution**, founded by **Sanjay G L**. Featuring 90 production-ready software, AI/ML, computer vision, cybersecurity, and full-stack software projects.
+> Official project catalog and showcase for **Sanjay Project Hub**, founded and developed by **Sanjay G L**. Featuring 90 production-ready software, AI/ML, computer vision, cybersecurity, and full-stack software projects.
 
 🌐 **Project Hub**: [https://spvm3-project-hub.vercel.app/](https://spvm3-project-hub.vercel.app/)  
-🏢 **Official Company Website**: [https://spvm-3-tech-solution.vercel.app/](https://spvm-3-tech-solution.vercel.app/)  
 📍 **Location**: Shimoga (Shivamogga), Karnataka, India  
 💬 **WhatsApp Direct**: [+91 8123981877](https://wa.me/918123981877)  
-✉️ **Email Direct**: [spvm3techsolution@gmail.com](mailto:spvm3techsolution@gmail.com)  
-
----
-
-## 🏢 About SPVM3 Tech Solution
-
-**SPVM3 Tech Solution** is an IT and development service provider based in **Shimoga (Shivamogga), Karnataka**, founded by **Sanjay G L**.
-
-### Core Services
-- Full-stack web applications (React, TypeScript, Next.js, Node.js)
-- AI & Machine Learning solutions (Computer Vision, NLP, CNNs, Classification)
-- Cybersecurity & Forensics utilities
-- Backend APIs (Python, FastAPI, Flask, Express)
-- Mobile App Development (Flutter, Dart)
-
-### What Buyers & Clients Receive
-- Complete, uncompiled source code
-- Comprehensive setup and architecture documentation
-- Database schemas (SQL / migrations) and sample datasets
-- Direct developer support, customization, and deployment assistance
-
-### Contact & Location
-- **Founder & Lead Developer**: Sanjay G L
-- **Location**: Shimoga (Shivamogga), Karnataka, India
-- **Email**: [spvm3techsolution@gmail.com](mailto:spvm3techsolution@gmail.com)
-- **Phone / WhatsApp**: [+91 8123981877](https://wa.me/918123981877)
-- **Official Website**: [https://spvm-3-tech-solution.vercel.app/](https://spvm-3-tech-solution.vercel.app/)
-
-*(Note: If you were instead looking for VM3 Tech Solutions LLP, that is a separate IT company located in Wagholi, Pune, Maharashtra, rather than Shivamogga.)*
+✉️ **Email Direct**: [sanjaygl3006@gmail.com](mailto:sanjaygl3006@gmail.com)  
 
 ---
 
@@ -65,7 +36,7 @@ spvm3-projects/
 │   ├── 404.html            # Standalone theme-matching 404 error page
 │   ├── app.js              # Client UI interactivity & filters
 │   ├── index.html          # Main HTML with SSR static 90 project cards
-│   ├── logo.png            # Optimized brand logo
+│   ├── logo.png            # Brand logo
 │   ├── projects-data.js    # Universal 90-project dataset
 │   ├── robots.txt          # Search engine crawl rules
 │   └── sitemap.xml         # SEO XML sitemap with all projects
@@ -129,5 +100,5 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
 ## 📄 License & Attribution
 
-© 2026 **SPVM3 Tech Solution**. All rights reserved.  
-Founded by **Sanjay G L**, Shimoga, Karnataka, India.
+© 2026 **Sanjay Project Hub**. All rights reserved.  
+Founded and developed by **Sanjay G L**, Shimoga, Karnataka, India.

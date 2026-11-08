@@ -1,12 +1,12 @@
 // ============================================================
-//  SPVM3 Project Hub  –  Full Verification & QA Test Suite (90 Projects)
-//  Author: Sanjay G L (SPVM3 Tech Solution)
+//  Sanjay Project Hub  –  Full Verification & QA Test Suite (90 Projects)
+//  Author: Sanjay G L
 // ============================================================
 const assert = require('assert');
 const fs     = require('fs');
 const path   = require('path');
 
-console.log('🧪 Starting SPVM3 Project Hub QA & Verification Suite (90 Projects)...\n');
+console.log('🧪 Starting Sanjay Project Hub QA & Verification Suite (90 Projects)...\n');
 
 let passedTests = 0;
 let totalTests  = 0;
@@ -64,7 +64,7 @@ test('HTML statically pre-renders all 90 project cards in #projectList for searc
   assert(html.includes('Project-'), 'Project- missing in static HTML');
 });
 
-// 3. GitHub Scrubbing Verification
+// 3. GitHub & Old Email Scrubbing Verification
 test('Zero occurrences of "github" across HTML, JS, data, README, and schema', () => {
   const filesToScan = [
     'public/index.html',
@@ -80,6 +80,33 @@ test('Zero occurrences of "github" across HTML, JS, data, README, and schema', (
     const matches = content.match(/github/gi);
     assert(!matches, `Forbidden "github" occurrence detected in ${relPath}: ${matches?.join(', ')}`);
   });
+});
+
+test('Zero occurrences of old email "spvm3techsolution@gmail.com" across active codebase', () => {
+  const filesToScan = [
+    'public/index.html',
+    'public/app.js',
+    'public/projects-data.js',
+    'public/404.html',
+    'api/projects.js',
+    'README.md',
+    '.env.example'
+  ];
+  filesToScan.forEach(relPath => {
+    const fullPath = path.join(__dirname, '..', relPath);
+    const content = fs.readFileSync(fullPath, 'utf8');
+    assert(!content.includes('spvm3techsolution@gmail.com'), `Old email detected in ${relPath}`);
+  });
+});
+
+test('Updated email sanjaygl3006@gmail.com is present in HTML, app.js, and README', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  const appJs = fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8');
+  const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
+  
+  assert(html.includes('sanjaygl3006@gmail.com'), 'New email missing in index.html');
+  assert(appJs.includes('sanjaygl3006@gmail.com'), 'New email missing in app.js');
+  assert(readme.includes('sanjaygl3006@gmail.com'), 'New email missing in README.md');
 });
 
 test('FAQ delivery answer states secure ZIP transfer or private download link', () => {
@@ -137,18 +164,24 @@ test('api/contact.js handles valid and invalid payloads', () => {
 });
 
 // 5. Category and Filter Categorization Test
-test('Category filter classification properly categorizes 90 projects', () => {
+test('Category filter classification properly categorizes 90 projects including Full-Stack', () => {
   const projects = require('../public/projects-data.js');
   function getProjectCategory(p) {
     const text = `${p.name} ${p.description} ${p.frontend} ${p.backend} ${p.db_used}`.toLowerCase();
     const cats = [];
+    const hasFe = p.frontend && p.frontend !== 'N/A' && p.frontend !== 'None';
+    const hasBe = p.backend && p.backend !== 'N/A' && p.backend !== 'None' && !p.backend.includes('client-side only');
+
+    if ((hasFe && hasBe) || /\b(full-stack|fullstack|rest api|mern|crud|portal|dashboard|platform|billing|marketplace)\b/i.test(text)) {
+      cats.push('fullstack');
+    }
     if (/\b(ai|ml|yolo|cnn|ocr|deep learning|machine learning|model|classifier|classification|detection|recognition|nlp|vision|fraud)\b/i.test(text)) {
       cats.push('ai');
     }
     if (/\b(cyber|threat|soc|forensics|phish|malicious|vault|auth|security|scanner|keylogger|encryption|steganography)\b/i.test(text)) {
       cats.push('cyber');
     }
-    if (/\b(react|typescript|next\.js|frontend)\b/i.test(text)) {
+    if (/\b(react|typescript|next\.js)\b/i.test(text)) {
       cats.push('react');
     }
     if (/\b(python|flask|fastapi|django)\b/i.test(text)) {
@@ -161,7 +194,7 @@ test('Category filter classification properly categorizes 90 projects', () => {
     return cats;
   }
 
-  const categoryCounts = { ai: 0, cyber: 0, react: 0, python: 0, mobile: 0, tools: 0 };
+  const categoryCounts = { fullstack: 0, ai: 0, cyber: 0, react: 0, python: 0, mobile: 0, tools: 0 };
   projects.forEach(p => {
     const cats = getProjectCategory(p);
     assert(cats.length > 0, `Project #${p.id} has no category assigned`);
@@ -170,11 +203,20 @@ test('Category filter classification properly categorizes 90 projects', () => {
     });
   });
 
+  assert(categoryCounts.fullstack >= 50, `Expected at least 50 fullstack projects, found ${categoryCounts.fullstack}`);
   assert(categoryCounts.ai > 0, 'AI category should have matching projects');
   assert(categoryCounts.cyber > 0, 'Cyber category should have matching projects');
   assert(categoryCounts.react > 0, 'React category should have matching projects');
   assert(categoryCounts.python > 0, 'Python category should have matching projects');
   assert(categoryCounts.mobile > 0, 'Mobile category should have matching projects');
+});
+
+test('Full-Stack filter button and visible category badges exist in public/index.html', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  assert(html.includes('data-filter="fullstack"'), 'Missing fullstack filter button in HTML');
+  assert(html.includes('Full-Stack Development'), 'Missing Full-Stack Development button label in HTML');
+  assert(html.includes('class="card-categories"'), 'Missing card-categories container in HTML');
+  assert(html.includes('cat-fullstack'), 'Missing cat-fullstack badges in HTML');
 });
 
 // 6. XSS Sanitization & HTML Escaping
@@ -202,11 +244,10 @@ test('Single H1 heading, H2 sections, H3 card titles, and accessibility attribut
   // Single H1 check
   const h1Matches = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/gi) || [];
   assert.strictEqual(h1Matches.length, 1, `Expected exactly 1 H1 heading on page, found ${h1Matches.length}`);
-  assert(h1Matches[0].includes('SPVM3 Project Hub – Full-Stack &amp; AI Software Solutions') || h1Matches[0].includes('SPVM3 Project Hub – Full-Stack & AI Software Solutions'),
-    'H1 text should be "SPVM3 Project Hub – Full-Stack & AI Software Solutions"');
+  assert(h1Matches[0].includes('Sanjay Project Hub – Full-Stack &amp; AI Software Solutions') || h1Matches[0].includes('Sanjay Project Hub – Full-Stack & AI Software Solutions'),
+    'H1 text should be "Sanjay Project Hub – Full-Stack & AI Software Solutions"');
 
-  // H2 About and FAQ
-  assert(html.includes('<h2 class="about-title">SPVM3 Tech Solution</h2>'), 'Missing H2 About title');
+  // H2 FAQ
   assert(html.includes('<h2>Frequently Asked Questions</h2>'), 'Missing H2 FAQ title');
 
   // H3 Card titles
@@ -223,16 +264,14 @@ test('Single H1 heading, H2 sections, H3 card titles, and accessibility attribut
   });
 });
 
-// 8. Fixed/Sticky Header & About Section
-test('Sticky header with backdrop blur and About section with contact info exist', () => {
+// 8. Fixed/Sticky Header with backdrop blur
+test('Sticky header with backdrop blur and WhatsApp contact exist', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
   assert(html.includes('id="siteHeader"'), 'Missing siteHeader element');
   assert(html.includes('position: sticky;'), 'Header CSS must use sticky positioning');
   assert(html.includes('backdrop-filter: blur('), 'Header CSS must specify backdrop-filter blur');
-  assert(html.includes('Founded by Sanjay G L'), 'About section must mention Sanjay G L');
-  assert(html.includes('spvm3techsolution@gmail.com'), 'About section must include email');
-  assert(html.includes('+91 8123981877') || html.includes('918123981877'), 'About section must include WhatsApp');
-  assert(html.includes('spvm-3-tech-solution.vercel.app'), 'About section must link official website');
+  assert(html.includes('sanjaygl3006@gmail.com'), 'Must include new email');
+  assert(html.includes('+91 8123981877') || html.includes('918123981877'), 'Must include WhatsApp');
 });
 
 // 9. Policy Modals & Required Pricing Statement
@@ -292,7 +331,8 @@ test('All required deployment static files exist in public/ and zero duplicates 
     '404.html',
     'robots.txt',
     'sitemap.xml',
-    'logo.png'
+    'logo.png',
+    '147629.png'
   ];
   forbiddenRootFiles.forEach(file => {
     const rootPath = path.join(__dirname, '..', file);

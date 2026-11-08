@@ -1,7 +1,7 @@
 {
-  "name": "spvm3-project-hub",
+  "name": "sanjay-project-hub",
   "version": "1.0.0",
-  "description": "Showcase platform for 90 full-stack and AI projects by SPVM3 Tech Solution",
+  "description": "Showcase platform for 90 full-stack and AI projects on Sanjay Project Hub by Sanjay G L",
   "main": "server-local.js",
   "scripts": {
     "build": "echo \"Build completed successfully\"",

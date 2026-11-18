@@ -244,17 +244,41 @@ async function logContact(id, method) {
 }
 
 // ── Copy Project Title Helper ─────────────────────────────────
+// navigator.clipboard requires a secure context (HTTPS / localhost).
+// On plain HTTP (e.g. LAN Live Server) we fall back to execCommand.
 function copyProjectName(name, btn) {
-  navigator.clipboard.writeText(name).then(() => {
-    const label = btn.querySelector('.copy-lbl');
-    const oldText = label ? label.textContent : '';
-    btn.classList.add('copied');
+  const label = btn ? btn.querySelector('.copy-lbl') : null;
+  const oldText = label ? label.textContent : '';
+
+  function onSuccess() {
+    if (btn) btn.classList.add('copied');
     if (label) label.textContent = 'Copied!';
     setTimeout(() => {
-      btn.classList.remove('copied');
+      if (btn) btn.classList.remove('copied');
       if (label) label.textContent = oldText;
     }, 2000);
-  }).catch(() => {});
+  }
+
+  // Secure context — use modern Clipboard API
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(name).then(onSuccess).catch(() => fallbackCopy(name, onSuccess));
+  } else {
+    fallbackCopy(name, onSuccess);
+  }
+}
+
+function fallbackCopy(text, onSuccess) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok && onSuccess) onSuccess();
+  } catch (_) { /* silent — copy unavailable */ }
 }
 
 // ── Reset Filters ─────────────────────────────────────────────

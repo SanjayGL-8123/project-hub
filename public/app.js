@@ -7,8 +7,19 @@
 const WHATSAPP_NUMBER = "918123981877";
 const CONTACT_EMAIL   = "sanjaygl3006@gmail.com";
 
-// Auto-detect API base (works on Vercel serverless, local Express, or file://)
-const API = (typeof location !== 'undefined' && location.protocol === 'file:') ? 'http://localhost:3000' : '';
+// Auto-detect API base:
+//   file://        → local Express on :3000
+//   :3000          → local Express (direct) → use same-origin ''
+//   Vercel (:443 / no port) → use same-origin ''
+//   Any other port (e.g. :5500 Live Server) → null = skip fetch, use embedded data
+function getApiBase() {
+  if (typeof location === 'undefined') return 'http://localhost:3000';
+  if (location.protocol === 'file:') return 'http://localhost:3000';
+  const port = location.port;
+  if (port === '3000' || port === '' || port === '80' || port === '443') return '';
+  return null; // non-API-serving port (e.g. Live Server :5500) → skip fetch
+}
+const API = getApiBase();
 
 let allProjects = [];
 let currentFilter = 'all';
@@ -40,40 +51,71 @@ const catLabels = {
   fullstack: '💻 Full-Stack',
   ai: '🤖 AI/ML',
   cyber: '🛡️ Cyber',
+  c: '⚡ C / Systems',
   react: '⚛️ React/TS',
   python: '🐍 Python',
   mobile: '📱 Mobile',
+  business: '💼 Business',
   tools: '🛠️ Tool'
 };
 
 function getProjectCategory(p) {
   const text = `${p.name} ${p.description} ${p.frontend} ${p.backend} ${p.db_used}`.toLowerCase();
   const cats = [];
+  const fe = (p.frontend || '').trim();
+  const be = (p.backend || '').trim();
   const hasFe = p.frontend && p.frontend !== 'N/A' && p.frontend !== 'None';
   const hasBe = p.backend && p.backend !== 'N/A' && p.backend !== 'None' && !p.backend.includes('client-side only');
 
-  if ((hasFe && hasBe) || /\b(full-stack|fullstack|rest api|mern|crud|portal|dashboard|platform|billing|marketplace)\b/i.test(text)) {
+  // Full-Stack Web Development
+  if ((hasFe && hasBe) || /\b(full-stack|fullstack|rest api|mern|crud|portal|dashboard|platform|billing|marketplace|management system|e-commerce|conferencing)\b/i.test(text)) {
     cats.push('fullstack');
   }
-  if (/\b(ai|ml|yolo|cnn|ocr|deep learning|machine learning|model|classifier|classification|detection|recognition|nlp|vision|fraud)\b/i.test(text)) {
+
+  // AI & Machine Learning
+  if (/\b(ai|ml|yolo|cnn|ocr|deep learning|machine learning|model|classifier|classification|detection|recognition|nlp|vision|fraud|scikit|prediction|predictor|recommendation)\b/i.test(text)) {
     cats.push('ai');
   }
-  if (/\b(cyber|threat|soc|forensics|phish|malicious|vault|auth|security|scanner|keylogger|encryption|steganography)\b/i.test(text)) {
+
+  // Cyber Security & Forensics
+  if (/\b(cyber|threat|soc|forensics|phish|malicious|vault|auth|security|scanner|keylogger|encryption|steganography|crypto|filecrypt)\b/i.test(text)) {
     cats.push('cyber');
   }
-  if (/\b(react|typescript|next\.js|frontend)\b/i.test(text)) {
+
+  // C & Systems Programming
+  if (/\b(c99|c11|winsock|embedded c|c backend|c program|memory management)\b/i.test(p.description || '') ||
+      /\b(c99|winsock|embedded|simulator)\b/i.test(p.name || '') ||
+      /\b(c|c\+\+|c99)\b/i.test(be) ||
+      /^(c|c\+\+|c99)$/i.test(fe)) {
+    cats.push('c');
+  }
+
+  // React & TypeScript
+  if (/\b(react|typescript|next\.js|vite)\b/i.test(text)) {
     cats.push('react');
   }
+
+  // Python & FastAPI
   if (/\b(python|flask|fastapi|django)\b/i.test(text)) {
     cats.push('python');
   }
+
+  // Mobile App Development
   if (/\b(flutter|dart|mobile|android|ios)\b/i.test(text)) {
     cats.push('mobile');
   }
-  if (cats.length === 0) {
+
+  // Business & Automation
+  if (/\b(billing|invoice|crm|ecommerce|e-commerce|business|scrap|inventory|rental|store|shop|property|dash|manager|crop|saree|automation)\b/i.test(text)) {
+    cats.push('business');
+  }
+
+  // Tools & Utilities
+  if (cats.length === 0 || /\b(tool|utility|converter|generator|calculator|editor|scanner|svg|qr|notes|todo)\b/i.test(text)) {
     cats.push('tools');
   }
-  return cats;
+
+  return Array.from(new Set(cats));
 }
 
 // ── Render Filtered & Sorted Projects ─────────────────────────
@@ -405,17 +447,21 @@ async function renderPublic() {
   initCookieBanner();
   initFAQ();
 
-  // Try API first
-  try {
-    const data = await apiFetch('/api/projects');
-    if (Array.isArray(data) && data.length > 0) {
-      allProjects = data;
+  // Try API only when running on a server that provides it.
+  // API === null means we're on Live Server (:5500) or similar — skip fetch entirely
+  // to avoid a noisy 404 console error. The embedded dataset is always available.
+  if (API !== null) {
+    try {
+      const data = await apiFetch('/api/projects');
+      if (Array.isArray(data) && data.length > 0) {
+        allProjects = data;
+      }
+    } catch (_) {
+      // API failed or offline; fallback to isomorphic dataset below
     }
-  } catch (_) {
-    // API failed or offline; fallback to isomorphic dataset
   }
 
-  // Fallback to window.PROJECTS_DATA if API returned empty
+  // Use embedded isomorphic dataset as fallback (always available via projects-data.js)
   if (!allProjects || allProjects.length === 0) {
     allProjects = window.PROJECTS_DATA || [];
   }

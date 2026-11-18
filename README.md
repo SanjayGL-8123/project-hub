@@ -1,8 +1,8 @@
 # Sanjay Project Hub
 
-> Official project catalog and showcase for **Sanjay Project Hub**, founded and developed by **Sanjay G L**. Featuring 90 production-ready software, AI/ML, computer vision, cybersecurity, and full-stack software projects.
+> Official project catalog and showcase for **Sanjay Project Hub**, founded and developed by **Sanjay G L**. Featuring 97 production-ready software, AI/ML, computer vision, cybersecurity, C/systems, and full-stack software projects.
 
-🌐 **Project Hub**: [https://spvm3-project-hub.vercel.app/](https://spvm3-project-hub.vercel.app/)  
+🌐 **Project Hub**: [https://sanjay-project-hub.vercel.app/](https://sanjay-project-hub.vercel.app/)  
 📍 **Location**: Shimoga (Shivamogga), Karnataka, India  
 💬 **WhatsApp Direct**: [+91 8123981877](https://wa.me/918123981877)  
 ✉️ **Email Direct**: [sanjaygl3006@gmail.com](mailto:sanjaygl3006@gmail.com)  
@@ -11,12 +11,12 @@
 
 ## 🚀 Key Features
 
-- **90 Categorized Projects**: Complete source code, schemas, and documentation.
-- **Static Pre-Rendering (SSR)**: All 90 project cards pre-rendered in HTML for instant search engine indexing.
+- **97 Categorized Projects**: Complete source code, schemas, and documentation.
+- **Static Pre-Rendering (SSR)**: All 97 project cards pre-rendered in HTML for instant search engine indexing.
 - **Zero Duplicate Files**: All client-facing assets live exclusively in `public/`.
 - **Instant Search & Filter**: Real-time keyword filtering across project names, descriptions, and technology stacks.
-- **Category Filter Pills**: Fast filtering by `All Projects`, `AI & Machine Learning`, `Cybersecurity & Forensics`, `React & TypeScript`, `Python & FastAPI`, and `Mobile (Flutter)`.
-- **Flexible Sorting**: Sort by Project ID (1 → 90, 90 → 1) or Alphabetical (A → Z, Z → A).
+- **Category Filter Pills**: Fast filtering by `All Projects`, `Full-Stack Development`, `AI & Machine Learning`, `Cybersecurity & Forensics`, `C & Systems Programming`, `React & TypeScript`, `Python & FastAPI`, `Mobile App`, `Business & Automation`, and `Tools & Utilities`.
+- **Flexible Sorting**: Sort by Project ID (1 → 97, 97 → 1) or Alphabetical (A → Z, Z → A).
 - **Dark & Light Mode**: Accessible theme toggle with local storage persistence.
 - **Copy Project Title**: 1-click clipboard copy with instant feedback.
 - **Direct Inquiries**: Pre-filled WhatsApp and Gmail inquiry buttons.
@@ -31,13 +31,13 @@
 spvm3-projects/
 ├── api/
 │   ├── contact.js          # Serverless contact handler
-│   └── projects.js         # Serverless API returning 90 projects from public/
+│   └── projects.js         # Serverless API returning 97 projects from public/
 ├── public/
 │   ├── 404.html            # Standalone theme-matching 404 error page
 │   ├── app.js              # Client UI interactivity & filters
-│   ├── index.html          # Main HTML with SSR static 90 project cards
+│   ├── index.html          # Main HTML with SSR static 97 project cards
 │   ├── logo.png            # Brand logo
-│   ├── projects-data.js    # Universal 90-project dataset
+│   ├── projects-data.js    # Universal 97-project dataset
 │   ├── robots.txt          # Search engine crawl rules
 │   └── sitemap.xml         # SEO XML sitemap with all projects
 ├── test/
@@ -46,7 +46,7 @@ spvm3-projects/
 ├── .gitignore              # Git ignore rules
 ├── package.json            # Project manifest & test/run scripts
 ├── README.md               # Project documentation
-├── schema.sql              # Database schema & 90 project records
+├── schema.sql              # Database schema & 97 project records
 ├── server-local.js         # Local dev server (zero external database required)
 ├── server.js               # Express + MySQL production server option
 └── vercel.json             # Deployment config & security headers

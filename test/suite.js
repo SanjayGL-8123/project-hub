@@ -1,12 +1,12 @@
 // ============================================================
-//  Sanjay Project Hub  –  Full Verification & QA Test Suite (90 Projects)
+//  Sanjay Project Hub  –  Full Verification & QA Test Suite (97 Projects)
 //  Author: Sanjay G L
 // ============================================================
 const assert = require('assert');
 const fs     = require('fs');
 const path   = require('path');
 
-console.log('🧪 Starting Sanjay Project Hub QA & Verification Suite (90 Projects)...\n');
+console.log('🧪 Starting Sanjay Project Hub QA & Verification Suite (97 Projects)...\n');
 
 let passedTests = 0;
 let totalTests  = 0;
@@ -25,13 +25,13 @@ function test(name, fn) {
 }
 
 // 1. Dataset Verification
-test('public/projects-data.js loads and contains exactly 90 projects', () => {
+test('public/projects-data.js loads and contains exactly 97 projects', () => {
   const projects = require('../public/projects-data.js');
   assert(Array.isArray(projects), 'projects should be an array');
-  assert.strictEqual(projects.length, 90, `Expected 90 projects, found ${projects.length}`);
+  assert.strictEqual(projects.length, 97, `Expected 97 projects, found ${projects.length}`);
 });
 
-test('All 90 projects have valid required schema fields (IDs 1 through 90)', () => {
+test('All 97 projects have valid required schema fields (IDs 1 through 97)', () => {
   const projects = require('../public/projects-data.js');
   const ids = new Set();
   projects.forEach((p, idx) => {
@@ -44,24 +44,38 @@ test('All 90 projects have valid required schema fields (IDs 1 through 90)', () 
     assert(!ids.has(p.id), `Duplicate project id detected: ${p.id}`);
     ids.add(p.id);
   });
-  assert.strictEqual(ids.size, 90, 'Expected 90 unique project IDs');
-  for (let i = 1; i <= 90; i++) {
+  assert.strictEqual(ids.size, 97, 'Expected 97 unique project IDs');
+  for (let i = 1; i <= 97; i++) {
     assert(ids.has(i), `Missing expected project ID #${i}`);
   }
 });
 
+test('Removed projects sanjayGL2006 and Sanjay-OS are completely eliminated', () => {
+  const projects = require('../public/projects-data.js');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  const schema = fs.readFileSync(path.join(__dirname, '..', 'schema.sql'), 'utf8');
+  
+  assert(!projects.some(p => p.name === 'sanjayGL2006'), 'sanjayGL2006 still found in projects-data.js');
+  assert(!projects.some(p => p.name === 'Sanjay-OS'), 'Sanjay-OS still found in projects-data.js');
+  assert(!html.includes('sanjayGL2006'), 'sanjayGL2006 still found in index.html');
+  assert(!html.includes('Sanjay-OS'), 'Sanjay-OS still found in index.html');
+  assert(!schema.includes('sanjayGL2006'), 'sanjayGL2006 still found in schema.sql');
+  assert(!schema.includes('Sanjay-OS'), 'Sanjay-OS still found in schema.sql');
+});
+
 // 2. SSR Static Pre-rendering Verification
-test('HTML statically pre-renders all 90 project cards in #projectList for search indexing', () => {
+test('HTML statically pre-renders all 97 project cards in #projectList for search indexing', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
   const cardMatches = html.match(/<article class="card" data-id="\d+"/g) || [];
-  assert.strictEqual(cardMatches.length, 90, `Expected 90 static card elements in HTML, found ${cardMatches.length}`);
+  assert.strictEqual(cardMatches.length, 97, `Expected 97 static card elements in HTML, found ${cardMatches.length}`);
   
   // Verify first and last project cards exist in static HTML
   assert(html.includes('data-id="1"'), 'Card for project #1 missing in static HTML');
-  assert(html.includes('data-id="90"'), 'Card for project #90 missing in static HTML');
+  assert(html.includes('data-id="97"'), 'Card for project #97 missing in static HTML');
   assert(html.includes('invoice-shield-ai'), 'invoice-shield-ai missing in static HTML');
   assert(html.includes('spvm3-quick-response-code'), 'spvm3-quick-response-code missing in static HTML');
-  assert(html.includes('Project-'), 'Project- missing in static HTML');
+  assert(html.includes('Hospital-Management-System-HMS'), 'Hospital-Management-System-HMS missing in static HTML');
+  assert(html.includes('Notes-Management-System'), 'Notes-Management-System missing in static HTML');
 });
 
 // 3. GitHub & Old Email Scrubbing Verification
@@ -116,7 +130,7 @@ test('FAQ delivery answer states secure ZIP transfer or private download link', 
 });
 
 // 4. Serverless API verification
-test('api/projects.js serverless function handler returns 90 projects with CORS headers', () => {
+test('api/projects.js serverless function handler returns 97 projects with CORS headers', () => {
   const handler = require('../api/projects.js');
   assert.strictEqual(typeof handler, 'function', 'api/projects.js should export a function');
 
@@ -136,7 +150,7 @@ test('api/projects.js serverless function handler returns 90 projects with CORS 
   };
   handler(mockReq, mockRes);
   assert.strictEqual(statusCode, 200, `Expected 200 status, got ${statusCode}`);
-  assert(Array.isArray(sentData) && sentData.length === 90, `api/projects should return 90 items, got ${sentData?.length}`);
+  assert(Array.isArray(sentData) && sentData.length === 97, `api/projects should return 97 items, got ${sentData?.length}`);
   assert.strictEqual(headers['Access-Control-Allow-Origin'], '*', 'Missing Access-Control-Allow-Origin');
 });
 
@@ -164,24 +178,32 @@ test('api/contact.js handles valid and invalid payloads', () => {
 });
 
 // 5. Category and Filter Categorization Test
-test('Category filter classification properly categorizes 90 projects including Full-Stack', () => {
+test('Category filter classification properly categorizes 97 projects including Full-Stack, C, and Business', () => {
   const projects = require('../public/projects-data.js');
   function getProjectCategory(p) {
     const text = `${p.name} ${p.description} ${p.frontend} ${p.backend} ${p.db_used}`.toLowerCase();
     const cats = [];
+    const fe = (p.frontend || '').trim();
+    const be = (p.backend || '').trim();
     const hasFe = p.frontend && p.frontend !== 'N/A' && p.frontend !== 'None';
     const hasBe = p.backend && p.backend !== 'N/A' && p.backend !== 'None' && !p.backend.includes('client-side only');
 
-    if ((hasFe && hasBe) || /\b(full-stack|fullstack|rest api|mern|crud|portal|dashboard|platform|billing|marketplace)\b/i.test(text)) {
+    if ((hasFe && hasBe) || /\b(full-stack|fullstack|rest api|mern|crud|portal|dashboard|platform|billing|marketplace|management system|e-commerce|conferencing)\b/i.test(text)) {
       cats.push('fullstack');
     }
-    if (/\b(ai|ml|yolo|cnn|ocr|deep learning|machine learning|model|classifier|classification|detection|recognition|nlp|vision|fraud)\b/i.test(text)) {
+    if (/\b(ai|ml|yolo|cnn|ocr|deep learning|machine learning|model|classifier|classification|detection|recognition|nlp|vision|fraud|scikit|prediction|predictor|recommendation)\b/i.test(text)) {
       cats.push('ai');
     }
-    if (/\b(cyber|threat|soc|forensics|phish|malicious|vault|auth|security|scanner|keylogger|encryption|steganography)\b/i.test(text)) {
+    if (/\b(cyber|threat|soc|forensics|phish|malicious|vault|auth|security|scanner|keylogger|encryption|steganography|crypto|filecrypt)\b/i.test(text)) {
       cats.push('cyber');
     }
-    if (/\b(react|typescript|next\.js)\b/i.test(text)) {
+    if (/\b(c99|c11|winsock|embedded c|c backend|c program|memory management)\b/i.test(p.description || '') ||
+        /\b(c99|winsock|embedded|simulator)\b/i.test(p.name || '') ||
+        /\b(c|c\+\+|c99)\b/i.test(be) ||
+        /^(c|c\+\+|c99)$/i.test(fe)) {
+      cats.push('c');
+    }
+    if (/\b(react|typescript|next\.js|vite)\b/i.test(text)) {
       cats.push('react');
     }
     if (/\b(python|flask|fastapi|django)\b/i.test(text)) {
@@ -190,11 +212,16 @@ test('Category filter classification properly categorizes 90 projects including 
     if (/\b(flutter|dart|mobile|android|ios)\b/i.test(text)) {
       cats.push('mobile');
     }
-    if (cats.length === 0) cats.push('tools');
-    return cats;
+    if (/\b(billing|invoice|crm|ecommerce|e-commerce|business|scrap|inventory|rental|store|shop|property|dash|manager|crop|saree|automation)\b/i.test(text)) {
+      cats.push('business');
+    }
+    if (cats.length === 0 || /\b(tool|utility|converter|generator|calculator|editor|scanner|svg|qr|notes|todo)\b/i.test(text)) {
+      cats.push('tools');
+    }
+    return Array.from(new Set(cats));
   }
 
-  const categoryCounts = { fullstack: 0, ai: 0, cyber: 0, react: 0, python: 0, mobile: 0, tools: 0 };
+  const categoryCounts = { fullstack: 0, ai: 0, cyber: 0, c: 0, react: 0, python: 0, mobile: 0, business: 0, tools: 0 };
   projects.forEach(p => {
     const cats = getProjectCategory(p);
     assert(cats.length > 0, `Project #${p.id} has no category assigned`);
@@ -206,17 +233,28 @@ test('Category filter classification properly categorizes 90 projects including 
   assert(categoryCounts.fullstack >= 50, `Expected at least 50 fullstack projects, found ${categoryCounts.fullstack}`);
   assert(categoryCounts.ai > 0, 'AI category should have matching projects');
   assert(categoryCounts.cyber > 0, 'Cyber category should have matching projects');
+  assert(categoryCounts.c >= 4, `C category should have at least 4 projects, found ${categoryCounts.c}`);
   assert(categoryCounts.react > 0, 'React category should have matching projects');
   assert(categoryCounts.python > 0, 'Python category should have matching projects');
   assert(categoryCounts.mobile > 0, 'Mobile category should have matching projects');
+  assert(categoryCounts.business > 0, 'Business category should have matching projects');
 });
 
-test('Full-Stack filter button and visible category badges exist in public/index.html', () => {
+test('Filter buttons and visible category badges exist in public/index.html', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
   assert(html.includes('data-filter="fullstack"'), 'Missing fullstack filter button in HTML');
+  assert(html.includes('data-filter="c"'), 'Missing C language filter button in HTML');
+  assert(html.includes('data-filter="business"'), 'Missing business filter button in HTML');
   assert(html.includes('Full-Stack Development'), 'Missing Full-Stack Development button label in HTML');
   assert(html.includes('class="card-categories"'), 'Missing card-categories container in HTML');
   assert(html.includes('cat-fullstack'), 'Missing cat-fullstack badges in HTML');
+  assert(html.includes('cat-c'), 'Missing cat-c badges in HTML');
+});
+
+test('Canonical URL and structured metadata reference https://sanjay-project-hub.vercel.app/', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  assert(html.includes('https://sanjay-project-hub.vercel.app/'), 'Missing new vercel domain in index.html');
+  assert(!html.includes('spvm3-project-hub.vercel.app'), 'Old vercel domain still present in index.html');
 });
 
 // 6. XSS Sanitization & HTML Escaping

@@ -36,7 +36,10 @@
   <meta property="og:title" content="Sanjay Project Hub | #1 Project Hub in Shimoga &amp; Shivamogga">
   <meta property="og:description" content="Discover 97+ ready-to-use software projects — full-stack, AI, Python, React &amp; C — by Sanjay G L. The leading project hub in Shimoga (Shivamogga), Karnataka. Source code &amp; docs included.">
   <meta property="og:site_name" content="Sanjay Project Hub">
+  <meta property="og:image" content="https://sanjay-project-hub.vercel.app/logo.webp">
+  <meta property="og:image:type" content="image/webp">
   <meta property="og:image" content="https://sanjay-project-hub.vercel.app/logo.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:locale" content="en_IN">
 
   <!-- ========================================== -->
@@ -46,9 +49,10 @@
   <meta name="twitter:url" content="https://sanjay-project-hub.vercel.app/">
   <meta name="twitter:title" content="Sanjay Project Hub | Best Project Hub in Shimoga, Karnataka">
   <meta name="twitter:description" content="97+ full-stack, AI &amp; Python projects by Sanjay G L — the top project hub in Shimoga (Shivamogga). Complete source code, BCA/MCA/CSE final year projects.">
-  <meta name="twitter:image" content="https://sanjay-project-hub.vercel.app/logo.png">
+  <meta name="twitter:image" content="https://sanjay-project-hub.vercel.app/logo.webp">
 
   <!-- Favicon -->
+  <link rel="icon" type="image/webp" href="logo.webp">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
 
@@ -1905,6 +1909,11 @@
       text-decoration: none;
       color: inherit;
     }
+    .brand-pic {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
     .brand-logo {
       width: 46px;
       height: 46px;
@@ -2641,7 +2650,10 @@
   <header id="siteHeader">
     <div class="container header-inner">
       <a href="/" class="brand-section">
-        <img src="logo.png" alt="Sanjay Project Hub Logo" class="brand-logo" width="46" height="46" loading="eager" fetchpriority="high">
+        <picture class="brand-pic">
+          <source srcset="logo.webp" type="image/webp">
+          <img src="logo.png" alt="Sanjay Project Hub Logo" class="brand-logo" width="46" height="46" loading="eager" fetchpriority="high">
+        </picture>
         <div class="brand-text">
           <h1 class="brand-title">
             Sanjay Project Hub – Full-Stack &amp; AI Software Solutions

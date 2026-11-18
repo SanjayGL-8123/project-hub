@@ -36,7 +36,8 @@ spvm3-projects/
 │   ├── 404.html            # Standalone theme-matching 404 error page
 │   ├── app.js              # Client UI interactivity & filters
 │   ├── index.html          # Main HTML with SSR static 97 project cards
-│   ├── logo.png            # Brand logo
+│   ├── logo.webp           # Modern high-performance WebP brand logo
+│   ├── logo.png            # PNG fallback brand logo
 │   ├── projects-data.js    # Universal 97-project dataset
 │   ├── robots.txt          # Search engine crawl rules
 │   └── sitemap.xml         # SEO XML sitemap with all projects

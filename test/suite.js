@@ -350,6 +350,7 @@ test('All required deployment static files exist in public/ and zero duplicates 
     'public/app.js',
     'public/projects-data.js',
     'public/logo.png',
+    'public/logo.webp',
     'public/robots.txt',
     'public/sitemap.xml',
     'public/404.html'
@@ -370,6 +371,7 @@ test('All required deployment static files exist in public/ and zero duplicates 
     'robots.txt',
     'sitemap.xml',
     'logo.png',
+    'logo.webp',
     '147629.png'
   ];
   forbiddenRootFiles.forEach(file => {

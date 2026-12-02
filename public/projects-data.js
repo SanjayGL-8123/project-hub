@@ -1,787 +1,1362 @@
 // ============================================================
-//  Sanjay Project Hub  --  Universal Project Catalog (97 Projects)
+//  Sanjay Project Hub  --  Master Project Catalog (135 Projects)
 //  Author: Sanjay G L
+//  Portfolio: https://sanjaygl.vercel.app/
 //  Contact: WhatsApp +91 8123981877 | sanjaygl3006@gmail.com
-//  Description: Complete dataset for all 97 verified software projects
+//  Breakdown: 46 Online Repositories + 84 Local System + 5 Additional = 135
 //  Isomorphic: works in Node.js (CommonJS) and browser (window.PROJECTS_DATA)
 // ============================================================
 
 const PROJECTS_DATA = [
   {
     "id": 1,
-    "name": "invoice-shield-ai",
-    "description": "AI-based invoice fraud and anomaly detection tool.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask)",
-    "db_used": "SQLite"
+    "name": "All-in-One-Tester",
+    "description": "Desktop web-testing app built with Electron, Python, and Playwright. Enter a local or live URL, confirm permission, and generate an HTML report.",
+    "frontend": "HTML / Electron",
+    "backend": "Python, Playwright",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 2,
-    "name": "Billing-Management-System-SPVM-Tech-Solution",
-    "description": "Billing and invoice management system for Sanjay Project Hub.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None (browser LocalStorage)"
+    "name": "Image-OCR-Text-Extractor",
+    "description": "Extracts text from thousands of images into a single searchable text file; no cloud or Tesseract binary required.",
+    "frontend": "Not Specified",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 3,
-    "name": "spvm3-SentinelAI-AI-Based-Cyber-Threat-Early-Warning-Autonomous-SOC-Triage",
-    "description": "AI-based cyber threat early-warning system with autonomous SOC alert triage.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (FastAPI)",
-    "db_used": "SQLite"
+    "name": "Certificate-Sorter-and-WebP-Converter",
+    "description": "Reads PDF, PNG, and JPG files; identifies certificates, renames them based on their contents, and saves them as PNG and WebP.",
+    "frontend": "Not Specified",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 4,
-    "name": "AI-Powered-Continuous-Cyber-Risk-Quantification-and-Investment-Optimization-Platform",
-    "description": "Platform that continuously quantifies cyber risk in financial terms and optimises security investment.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (FastAPI)",
-    "db_used": "SQLite"
+    "name": "Prompt-Engineering-Tool",
+    "description": "Offline, rule-based Electron desktop app that generates structured Master Build Prompts from a project topic, description, stack choices, and requirements.",
+    "frontend": "Electron (JavaScript)",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Private"
   },
   {
     "id": 5,
-    "name": "daily-tasks-app",
-    "description": "Daily to-do and task planner web app.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None (browser LocalStorage)"
+    "name": "India-Explorer",
+    "description": "Interactive full-stack digital atlas and discovery platform for India's 28 states, 8 Union Territories, districts, and heritage monuments.",
+    "frontend": "Web UI",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 6,
-    "name": "agentportfolio",
-    "description": "Portfolio site presenting AI agent projects.",
+    "name": "PulseNews-Portal-",
+    "description": "Multilingual digital news platform with SQLite/MySQL storage and a Web Studio for video reporting, live speech-to-text, and local/on-device features.",
     "frontend": "JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "backend": "JavaScript Server",
+    "db_used": "SQLite / MySQL",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 7,
-    "name": "SPVM3-placement-hub",
-    "description": "Placement hub for students: jobs, drives and preparation resources.",
-    "frontend": "TypeScript (React)",
-    "backend": "Supabase (BaaS)",
-    "db_used": "PostgreSQL (Supabase)"
+    "name": "cert-sorter",
+    "description": "Organizes and deduplicates certificates (PDFs and images) by completion year using OCR, text-extraction heuristics, and MD5 checksums.",
+    "frontend": "Not Specified",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 8,
-    "name": "smart-library-assistant",
-    "description": "Smart assistant for searching and managing library books.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask)",
-    "db_used": "SQLite"
+    "name": "Aura-Player-Hi-Fi-Studio-Glassmorphic-Music-Player",
+    "description": "Full-stack music player with local audio discovery, ID3/MP4 metadata extraction, album art, playlists, and high-fidelity audio streaming.",
+    "frontend": "JavaScript",
+    "backend": "JavaScript",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 9,
-    "name": "phishguard-ai",
-    "description": "ML-based phishing email and website detection.",
+    "name": "project-hub",
+    "description": "Project showcase and catalog featuring full-stack, AI, cybersecurity, and C/systems software projects with WhatsApp and email inquiry links.",
     "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask)",
-    "db_used": "None (trained model files)"
+    "backend": "Node.js (Express)",
+    "db_used": "SQLite / MySQL Ready",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 10,
-    "name": "SPVM3-Learning-Platform",
-    "description": "Online learning platform with courses and progress tracking.",
+    "name": "Paperless-Office-System",
+    "description": "Client-side digital document manager for saving named documents with notes, browsing, and deletion without a backend server.",
     "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask)",
-    "db_used": "SQLite"
+    "backend": "C / Client-side",
+    "db_used": "Browser LocalStorage",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 11,
-    "name": "photo-recovery-tool",
-    "description": "Desktop tool to recover deleted photos from storage devices.",
-    "frontend": "Python (Tkinter GUI)",
-    "backend": "Python",
-    "db_used": "None"
+    "name": "Hospital-Management-System-HMS-",
+    "description": "Hospital management system with responsive web dashboard, embedded C backend using Winsock, and persistent database storage.",
+    "frontend": "Web Dashboard",
+    "backend": "C (Winsock)",
+    "db_used": "Database Storage",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 12,
-    "name": "cyber-intel-agent",
-    "description": "AI agent that collects and summarises cyber threat intelligence.",
-    "frontend": "Command line / HTML",
-    "backend": "Python",
-    "db_used": "None"
+    "name": "Student-Admission-Portal",
+    "description": "Student admission system built with Python Flask and SQLite; login, protected admission form, document uploads, and admin dashboard.",
+    "frontend": "HTML",
+    "backend": "Flask (Python)",
+    "db_used": "SQLite",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 13,
-    "name": "python-internship-projects",
-    "description": "Collection of Python programs from internship work.",
-    "frontend": "Console (no UI)",
-    "backend": "Python",
-    "db_used": "None"
+    "name": "salarypredition",
+    "description": "Python-based salary prediction model and analytics project.",
+    "frontend": "Web / Console UI",
+    "backend": "Python (ML)",
+    "db_used": "CSV Dataset",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 14,
-    "name": "photo-to-doc-desktop",
-    "description": "Desktop app that converts photos of documents into editable files using OCR.",
-    "frontend": "Python (Tkinter GUI)",
-    "backend": "Python",
-    "db_used": "None"
+    "name": "Animation-Prompt-Studio",
+    "description": "React and Vite animation playground and gallery with live previews, interactive controls, and copyable animation code.",
+    "frontend": "React, Vite",
+    "backend": "JavaScript",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 15,
-    "name": "disk-recovery-forensics-tool",
-    "description": "Disk recovery and digital forensics analysis tool.",
-    "frontend": "Python (Tkinter GUI)",
-    "backend": "Python",
-    "db_used": "None"
+    "name": "Memory-Management-Simulator",
+    "description": "Menu-driven single-file C program simulating core operating-system memory-management concepts; portable C99.",
+    "frontend": "Console / Terminal UI",
+    "backend": "C (C99)",
+    "db_used": "Not Applicable",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 16,
-    "name": "spvm3-chat",
-    "description": "Real-time web chat application.",
+    "name": "Pure-Weaves-Handcrafted-Saree-Kuchu-Bunches",
+    "description": "Full-stack e-commerce web application for a handcrafted saree accessories business.",
     "frontend": "HTML, CSS, JavaScript",
-    "backend": "JavaScript (Firebase)",
-    "db_used": "Firebase Realtime Database"
+    "backend": "Web Backend",
+    "db_used": "Database Storage",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 17,
-    "name": "spvm3-spend-tracker",
-    "description": "Income and expense (spend) tracker.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None (browser LocalStorage)"
+    "name": "FileCrypt-Pro",
+    "description": "File encryption/decryption web application with password protection; supports offline and online use with multiple implementation options.",
+    "frontend": "JavaScript",
+    "backend": "JavaScript",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 18,
-    "name": "SPVM3-Blog",
-    "description": "Blog platform with posts and admin management.",
-    "frontend": "HTML, CSS (Jinja)",
-    "backend": "Python (Flask)",
-    "db_used": "SQLite"
+    "name": "portfolio-with-agent",
+    "description": "Interactive developer portfolio with built-in AI agent and RAG query functionality.",
+    "frontend": "JavaScript",
+    "backend": "JavaScript / AI Agent",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 19,
-    "name": "spvm3-player",
-    "description": "Web-based music/media player.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "AFTERLIGHT",
+    "description": "TypeScript-based modern web application project.",
+    "frontend": "TypeScript",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 20,
-    "name": "spvm3-api-platform",
-    "description": "API platform for managing and testing APIs.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (FastAPI)",
-    "db_used": "SQLite"
+    "name": "fieldshift",
+    "description": "Climate-informed crop-rotation decision support using NASA POWER earth observations to support soil health, water efficiency, and crop resilience.",
+    "frontend": "Web UI",
+    "backend": "Python",
+    "db_used": "NASA POWER API / SQLite",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 21,
-    "name": "cyber-response-platform",
-    "description": "Cyber incident response management platform.",
-    "frontend": "JavaScript (React)",
-    "backend": "Node.js (Express)",
-    "db_used": "MongoDB"
+    "name": "SanjayGL-8123",
+    "description": "Developer profile and repository overview configuration.",
+    "frontend": "Markdown",
+    "backend": "Not Applicable",
+    "db_used": "Not Applicable",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 22,
-    "name": "student-htr-studio",
-    "description": "Student handwritten text recognition (HTR) studio.",
+    "name": "Local-QR-Code-Studio",
+    "description": "Offline-capable local QR code generation studio built with HTML, CSS, and JavaScript.",
     "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (OCR/deep learning)",
-    "db_used": "None"
+    "backend": "Client-side",
+    "db_used": "Not Applicable",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 23,
-    "name": "malicious-url-detector",
-    "description": "ML-based malicious URL detector.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask)",
-    "db_used": "None (trained model files)"
+    "name": "Image-to-SVG-Converter",
+    "description": "Client-side web and desktop tool converting JPG, PNG, WebP, and GIF raster images into SVG vector graphics.",
+    "frontend": "JavaScript",
+    "backend": "Client-side",
+    "db_used": "Not Applicable",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 24,
-    "name": "smart-voice-notes",
-    "description": "Voice-to-text note taking app using speech recognition.",
-    "frontend": "JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None (browser LocalStorage)"
+    "name": "ai-resume-analyzer",
+    "description": "Resume scoring and ATS skill-matching web app built with Flask, TF-IDF cosine similarity, and MySQL.",
+    "frontend": "HTML",
+    "backend": "Flask (Python)",
+    "db_used": "MySQL",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 25,
-    "name": "smart-parking-system",
-    "description": "Smart parking slot booking and management system.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask)",
-    "db_used": "SQLite"
+    "name": "accident-risk-prediction",
+    "description": "Flask and Scikit-learn platform assessing, predicting, and explaining traffic accident risks across road segments.",
+    "frontend": "Flask UI",
+    "backend": "Python (Scikit-learn)",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 26,
-    "name": "ai-paper-analyzer",
-    "description": "AI tool that analyses and summarises research papers.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (FastAPI)",
-    "db_used": "None"
+    "name": "Meet-Video-Conferencing-React-FastAPI-SQLite-",
+    "description": "Self-hosted WebRTC video conferencing with React, FastAPI, and SQLite; peer-to-peer audio/video, screen sharing, chat, and authentication.",
+    "frontend": "React",
+    "backend": "FastAPI",
+    "db_used": "SQLite",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 27,
-    "name": "spvm3-quiz-app",
-    "description": "Interactive quiz application.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Notes-Management-System-",
+    "description": "Private full-stack notes app using React 18/Vite, Flask, and SQLite, designed around user privacy and data control.",
+    "frontend": "React, Vite",
+    "backend": "Flask",
+    "db_used": "SQLite",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 28,
-    "name": "SPVM3-tech-solution",
-    "description": "Company backend/website for Sanjay Project Hub.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask)",
-    "db_used": "SQLite"
+    "name": "spvm3-quick-response-code",
+    "description": "QR code generator studio using Flask, Vanilla JS, and MySQL; supports design styles, frames, logos, palettes, and PNG downloads.",
+    "frontend": "Vanilla JS",
+    "backend": "Flask (Python)",
+    "db_used": "MySQL",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 29,
-    "name": "otp-signup",
-    "description": "Email/OTP-verified user signup system.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask)",
-    "db_used": "SQLite"
+    "name": "ai-resume-matcher",
+    "description": "AI resume analyzer and job matcher with ATS scoring, Gemini career insights, TF-IDF matching, recommendations, and application tracking.",
+    "frontend": "PHP Frontend",
+    "backend": "PHP Backend",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 30,
-    "name": "SPVM3-code-notes",
-    "description": "Web notes site for coding concepts and snippets.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "currency-detect-indian-rupee-",
+    "description": "YOLOv8-based Indian currency detection and valuation for images and webcam feeds, with total calculation and spoken amounts.",
+    "frontend": "Tkinter",
+    "backend": "Python, YOLOv8",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 31,
-    "name": "scanner-files",
-    "description": "Web tool for scanning and organising files.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Fruit-Classification-Recommendation-System-",
+    "description": "Fruit classification and dietary recommendation using TensorFlow/Keras CNN, Tkinter GUI, and voice feedback.",
+    "frontend": "Tkinter",
+    "backend": "TensorFlow/Keras",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 32,
-    "name": "social-analytics-ui",
-    "description": "Social media analytics dashboard UI.",
-    "frontend": "JavaScript (React)",
-    "backend": "None (client-side only)",
-    "db_used": "None (sample data)"
+    "name": "apple-orange-yolo",
+    "description": "Real-time Apple and Orange detection using YOLOv8, Tkinter GUIs, webcam/video support, voice narration, and nutrition information.",
+    "frontend": "Tkinter",
+    "backend": "Python, YOLOv8",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 33,
-    "name": "-SPVM3-reelfind-react-fastapi",
-    "description": "Reel finder web app with React front end and FastAPI back end.",
-    "frontend": "JavaScript (React)",
-    "backend": "Python (FastAPI)",
-    "db_used": "SQLite"
+    "name": "accident-risk-predictor",
+    "description": "Desktop accident-risk ML app using Gradient Boosting and Random Forest, hazard identification, safety countermeasures, and scenario presets.",
+    "frontend": "Tkinter GUI",
+    "backend": "Python (Scikit-learn)",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 34,
-    "name": "fastapi-react-todo",
-    "description": "To-do app built with React and FastAPI.",
-    "frontend": "JavaScript (React)",
-    "backend": "Python (FastAPI)",
-    "db_used": "SQLite"
+    "name": "intership-basic-python-programs",
+    "description": "Python starter programs covering syntax, control flow, Tkinter GUIs, OpenCV webcam streaming, audio, speech recognition, and QR generation.",
+    "frontend": "Tkinter / Console",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 35,
-    "name": "spvm3-task-app",
-    "description": "Task management web app.",
-    "frontend": "JavaScript (React)",
-    "backend": "Node.js (Express)",
-    "db_used": "MongoDB"
+    "name": "indian-currency-recognition",
+    "description": "Indian currency note recognition using MobileNetV2 and OpenCV, with voice feedback for accessibility.",
+    "frontend": "OpenCV GUI",
+    "backend": "Python (MobileNetV2)",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 36,
-    "name": "Milano-infotech-internship",
-    "description": "Python work and exercises from the Milano Infotech internship.",
-    "frontend": "Console (no UI)",
-    "backend": "Python",
-    "db_used": "None"
+    "name": "AI-Agent-used-google-api",
+    "description": "Python AI agent integrated with Google API services for automated workflows.",
+    "frontend": "Console / Web UI",
+    "backend": "Python (Google API)",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 37,
-    "name": "spvm3-code-editor",
-    "description": "Browser-based code editor.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "AIML-course-and-Practical",
+    "description": "AI/ML course and practical notebooks covering supervised and unsupervised learning.",
+    "frontend": "Jupyter Notebook",
+    "backend": "Python",
+    "db_used": "CSV Datasets",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 38,
-    "name": "smart-attendance-yolo",
-    "description": "Smart attendance system using YOLO object/face detection.",
-    "frontend": "Python (OpenCV GUI)",
-    "backend": "Python",
-    "db_used": "SQLite / CSV"
+    "name": "spvm3-scrap",
+    "description": "Inventory and order management for reusable industrial scrap, with customer catalog, cart ordering, admin stock controls, and PostgreSQL schema.",
+    "frontend": "JavaScript",
+    "backend": "JavaScript",
+    "db_used": "PostgreSQL",
+    "source": "Online Repository",
+    "visibility": "Private"
   },
   {
     "id": 39,
-    "name": "spvm3-campus-placement",
-    "description": "Campus placement management system.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask)",
-    "db_used": "SQLite"
+    "name": "prop-manager-dash-95721",
+    "description": "Property manager dashboard built with TypeScript for property and tenant operations.",
+    "frontend": "TypeScript",
+    "backend": "TypeScript",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Private"
   },
   {
     "id": 40,
-    "name": "spvm3-car-game",
-    "description": "Browser car racing game.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "agentic-ai-demo",
+    "description": "Python-based agentic AI demonstration and multi-step reasoning workflow.",
+    "frontend": "Not Specified",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 41,
-    "name": "AIML-course-and-Practical",
-    "description": "AI/ML course notes and practical exercises (Jupyter notebooks).",
-    "frontend": "Jupyter Notebook",
-    "backend": "Python",
-    "db_used": "None (CSV datasets)"
+    "name": "Registration-form",
+    "description": "Responsive HTML registration form project with input validation.",
+    "frontend": "HTML, CSS",
+    "backend": "Client-side",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 42,
-    "name": "text2img-studio",
-    "description": "Text-to-image generation studio.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python",
-    "db_used": "None"
+    "name": "watchful-vision-plan",
+    "description": "TypeScript web application for planning and monitoring tasks.",
+    "frontend": "TypeScript",
+    "backend": "TypeScript",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Private"
   },
   {
     "id": 43,
-    "name": "DermAI-AI-Powered-Skincare-Diagnosis-App",
-    "description": "AI-powered skincare diagnosis app that analyses skin images.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask, deep learning)",
-    "db_used": "None"
+    "name": "encode-genius",
+    "description": "TypeScript encoding and developer utility platform.",
+    "frontend": "TypeScript",
+    "backend": "TypeScript",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Private"
   },
   {
     "id": 44,
-    "name": "small-project",
-    "description": "Small starter web project.",
-    "frontend": "HTML, CSS",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "digital-board-duel",
+    "description": "Digital board duel interactive game built with TypeScript.",
+    "frontend": "TypeScript",
+    "backend": "TypeScript",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Private"
   },
   {
     "id": 45,
-    "name": "SPVM3-tech-solution-websites",
-    "description": "Collection of websites built for Sanjay Project Hub clients.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "hyper-rent-local",
+    "description": "Local rental marketplace and listing platform built in TypeScript.",
+    "frontend": "TypeScript",
+    "backend": "TypeScript",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 46,
-    "name": "sanjay-gl-website-carbon-intelligence",
-    "description": "Carbon footprint / carbon intelligence website.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "prop-manager-dash",
+    "description": "Property manager dashboard built with TypeScript.",
+    "frontend": "TypeScript",
+    "backend": "TypeScript",
+    "db_used": "Not Specified",
+    "source": "Online Repository",
+    "visibility": "Public"
   },
   {
     "id": 47,
-    "name": "ai-resume-analyzer",
-    "description": "Smart resume scoring and ATS skill-matching web application built with Flask, TF-IDF cosine similarity, and MySQL.",
-    "frontend": "HTML5, CSS3, JavaScript",
-    "backend": "Python (Flask), TF-IDF, NLTK",
-    "db_used": "MySQL"
+    "name": "Image Resizing Tool",
+    "description": "Image resizing utility for fast batch dimension adjustments.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 48,
-    "name": "Image-to-SVG-Converter",
-    "description": "A modern, blazingly fast client-side web and desktop application to convert JPG, PNG, WEBP, and GIF raster images into clean, scalable SVG vector graphics.",
-    "frontend": "JavaScript, Canvas API",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "E-Digital Library",
+    "description": "Digital library application built with React.",
+    "frontend": "React",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 49,
-    "name": "Paperless-Office-System",
-    "description": "A minimal client-side digital document manager — save named documents with notes, browse, and delete them, all without a backend server.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "C (Embedded) / Client-side",
-    "db_used": "None (Browser LocalStorage)"
+    "name": "Email Spam Detection",
+    "description": "Email spam classification using machine learning.",
+    "frontend": "Not Specified",
+    "backend": "ML Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 50,
-    "name": "bluetooth-chat",
-    "description": "Bluetooth-based chat mobile app.",
-    "frontend": "Dart (Flutter)",
-    "backend": "Dart (Flutter, device Bluetooth)",
-    "db_used": "None (on-device)"
+    "name": "Muse Portal",
+    "description": "Portal application for curated content and workflows.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 51,
-    "name": "DataGauge-Dataset-Quality-Monitoring-System",
-    "description": "Dataset quality monitoring and reporting system.",
-    "frontend": "Python (Streamlit)",
-    "backend": "Python",
-    "db_used": "None"
+    "name": "Indian States Portal",
+    "description": "Indian states information portal.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 52,
-    "name": "accident-risk-prediction",
-    "description": "A machine learning-powered web platform built with Flask and Scikit-Learn to assess, predict, and explain traffic accident risks across road segments in real time.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask), Scikit-Learn",
-    "db_used": "None (CSV dataset)"
+    "name": "AR Chatbot",
+    "description": "AI Chatbot assistant application.",
+    "frontend": "Not Specified",
+    "backend": "AI Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 53,
-    "name": "prop-manager-dash",
-    "description": "Modern property and rental management dashboard web application built with TypeScript, featuring tenant tracking, lease management, maintenance requests, and financial reporting.",
-    "frontend": "TypeScript, React",
-    "backend": "Node.js (Express)",
-    "db_used": "PostgreSQL"
+    "name": "Student Prediction System",
+    "description": "Student performance prediction application.",
+    "frontend": "Not Specified",
+    "backend": "ML Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 54,
-    "name": "portfolio",
-    "description": "Personal portfolio website.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Rain Detection System",
+    "description": "Rain detection and prediction using deep learning.",
+    "frontend": "Not Specified",
+    "backend": "Deep Learning",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 55,
-    "name": "expense-tracker",
-    "description": "Expense tracker web app.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None (browser LocalStorage)"
+    "name": "Standard Billing System",
+    "description": "Billing desktop software built with Electron.js and Python.",
+    "frontend": "Electron.js",
+    "backend": "Python",
+    "db_used": "SQLite (Suggested)",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 56,
-    "name": "-Handcrafted-with-Love-Pure-Weaves",
-    "description": "Online store website for handcrafted handloom products.",
-    "frontend": "HTML, CSS",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Premium Billing System",
+    "description": "Advanced billing desktop software built with Electron.js and Python.",
+    "frontend": "Electron.js",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 57,
-    "name": "Surya-chatbot",
-    "description": "AI chatbot web app.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Node.js",
-    "db_used": "None"
+    "name": "AI GL Desk",
+    "description": "Personal billing software for selling projects and courses.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 58,
-    "name": "AI-Agent-used-google-api",
-    "description": "AI agent that uses Google APIs to automate tasks.",
-    "frontend": "Command line",
-    "backend": "Python",
-    "db_used": "None (Google services)"
+    "name": "Apple–Orange Detection (local copy)",
+    "description": "YOLO-based fruit detection application (local workspace build).",
+    "frontend": "Tkinter / GUI",
+    "backend": "Python (YOLO)",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 59,
-    "name": "pixel-perfect",
-    "description": "Pixel-art / UI design web app.",
-    "frontend": "TypeScript (React)",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "QR Code Team Studio",
+    "description": "Collaborative QR code generation studio.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 60,
-    "name": "srimariyammatemple-ad2fd3a5",
-    "description": "Website for Sri Mariyamma Temple.",
-    "frontend": "TypeScript (React)",
-    "backend": "Supabase (BaaS)",
-    "db_used": "PostgreSQL (Supabase)"
+    "name": "Learning Hub",
+    "description": "E-learning platform for courses and student resources.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 61,
-    "name": "bmi_calculator",
-    "description": "BMI calculator.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Meet Video Conference (local copy)",
+    "description": "Video conferencing platform (local workspace build).",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 62,
-    "name": "pizza-shop-website",
-    "description": "Pizza shop website.",
-    "frontend": "HTML, CSS",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "MELUHA AI",
+    "description": "Custom AI model and intelligent assistant (in development).",
+    "frontend": "Not Specified",
+    "backend": "AI Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 63,
-    "name": "maya-angelou-tribute",
-    "description": "Tribute web page for Maya Angelou.",
-    "frontend": "HTML, CSS",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Notes Management System (local copy)",
+    "description": "Notes management application (local workspace build).",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 64,
-    "name": "vault-secure-auth",
-    "description": "Secure login/authentication demo.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None (browser LocalStorage)"
+    "name": "AI Resume Platform",
+    "description": "AI-powered resume analysis and optimization platform.",
+    "frontend": "Not Specified",
+    "backend": "AI Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 65,
-    "name": "daily-task-nexus",
-    "description": "Daily task manager web app.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None (browser LocalStorage)"
+    "name": "AI To-Do List",
+    "description": "AI-powered task management and to-do list application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 66,
-    "name": "web-calculator-js",
-    "description": "JavaScript web calculator.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Plan Detection System",
+    "description": "Automated plan detection system.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 67,
-    "name": "temp-convert-web-app",
-    "description": "Temperature converter web app.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Indian Currency Recognition System (local copy)",
+    "description": "Indian currency recognition system (local workspace build).",
+    "frontend": "Not Specified",
+    "backend": "Python / AI",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 68,
-    "name": "vpn-landing-page1",
-    "description": "VPN landing page.",
-    "frontend": "HTML, CSS",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Local QR Code Project",
+    "description": "Local QR code generator utility.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 69,
-    "name": "srimariyammatemple",
-    "description": "Website for Sri Mariyamma Temple (earlier version).",
-    "frontend": "TypeScript (React)",
-    "backend": "Supabase (BaaS)",
-    "db_used": "PostgreSQL (Supabase)"
+    "name": "API Key Project",
+    "description": "API key management and validation project.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 70,
-    "name": "Pure-Weaves-Handcrafted-Saree-Kuchu-Bunches",
-    "description": "A full-stack e-commerce web application for a handcrafted saree accessories business with product catalog, cart ordering, and customer support.",
-    "frontend": "HTML5, CSS3, JavaScript",
-    "backend": "Node.js (Express)",
-    "db_used": "MongoDB / SQLite"
+    "name": "Platform Project",
+    "description": "Web platform application prototype.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 71,
-    "name": "Registration-form",
-    "description": "User registration form.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Object Detection Model",
+    "description": "Computer vision object detection model.",
+    "frontend": "Not Specified",
+    "backend": "Python / AI",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 72,
-    "name": "digital-board-duel",
-    "description": "Two-player digital board game.",
-    "frontend": "TypeScript (React)",
-    "backend": "Supabase (BaaS)",
-    "db_used": "PostgreSQL (Supabase)"
+    "name": "Memory Management System (local copy)",
+    "description": "OS memory management project (local workspace build).",
+    "frontend": "Not Specified",
+    "backend": "C / Systems",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 73,
-    "name": "spvm3-quick-response-code",
-    "description": "A full-stack custom QR code generator studio built with Flask, Vanilla JS, and MySQL. Supports 150 design styles, frames, festive occasions, custom logos, palettes, and PNG downloads.",
-    "frontend": "HTML, CSS, Vanilla JS",
-    "backend": "Python (Flask)",
-    "db_used": "MySQL"
+    "name": "Process Scheduling Visualizer",
+    "description": "Operating-system process scheduling visualization tool.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 74,
-    "name": "ai-resume-matcher",
-    "description": "Full-stack AI Resume Analyzer & Job Matcher with automated ATS scoring, Google Gemini career insights, TF-IDF skill matching, upskilling recommendations, and an application tracker.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "PHP (Google Gemini AI API)",
-    "db_used": "MySQL"
+    "name": "Software License Key System",
+    "description": "Software license-key generation and verification system (in development).",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 75,
-    "name": "currency-detect-indian-rupee-",
-    "description": "AI-powered Indian Currency Detection and Valuation system using YOLOv8. Detects notes (₹10–₹2000) from images and live webcam feeds, computes the total sum in Rupees, and announces amounts via offline TTS.",
-    "frontend": "Python (OpenCV & Tkinter GUI)",
-    "backend": "Python (YOLOv8)",
-    "db_used": "None"
+    "name": "Prompt Engine Tool",
+    "description": "Prompt generation engine built with Electron.js and Python.",
+    "frontend": "Electron.js",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 76,
-    "name": "Fruit-Classification-Recommendation-System-",
-    "description": "AI-powered fruit classification and dietary recommendation system using a TensorFlow/Keras CNN with interactive Tkinter GUI and voice feedback.",
-    "frontend": "Python (Tkinter GUI)",
-    "backend": "Python (TensorFlow/Keras CNN)",
-    "db_used": "None"
+    "name": "Road Hazard Detection",
+    "description": "Road hazard detection application using React and Python.",
+    "frontend": "React",
+    "backend": "Python",
+    "db_used": "MySQL (Suggested)",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 77,
-    "name": "apple-orange-yolo",
-    "description": "Real-time Apple & Orange detection using YOLOv8 with interactive Tkinter GUIs, webcam/video support, voice (TTS) narration, and protein & nutrition intelligence.",
-    "frontend": "Python (Tkinter GUI)",
-    "backend": "Python (YOLOv8)",
-    "db_used": "None"
+    "name": "AI Animation Studio",
+    "description": "AI animation generation studio (in development).",
+    "frontend": "Not Specified",
+    "backend": "AI Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 78,
-    "name": "accident-risk-predictor",
-    "description": "A desktop ML application that evaluates road accident risk using Gradient Boosting and Random Forest. Features automated hazard identification, traffic safety countermeasures, scenario presets, and risk score prediction.",
-    "frontend": "Python (Tkinter GUI)",
-    "backend": "Python (Gradient Boosting & Random Forest)",
-    "db_used": "None"
+    "name": "College Placement Project",
+    "description": "College placement portal and recruitment application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 79,
-    "name": "intership-basic-python-programs",
-    "description": "Practical Python starters: from basic syntax and control flow to interactive Tkinter GUIs, OpenCV webcam streaming, audio playback, speech recognition (STT/TTS), and QR code generation.",
-    "frontend": "Console / Python Tkinter GUI",
-    "backend": "Python",
-    "db_used": "None"
+    "name": "Internship Project",
+    "description": "Software engineering internship project.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 80,
-    "name": "indian-currency-recognition",
-    "description": "Real-time Indian currency note recognition and classification using MobileNetV2 and OpenCV, featuring voice feedback for visually impaired assistance.",
-    "frontend": "Python (OpenCV GUI)",
-    "backend": "Python (MobileNetV2)",
-    "db_used": "None"
+    "name": "Scrapbook Application",
+    "description": "Interactive digital scrapbook application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 81,
-    "name": "spvm3-project-hub",
-    "description": "Official project showcase & catalog for Sanjay Project Hub, featuring 97+ student, full-stack, and AI projects with direct WhatsApp and email inquiry links.",
-    "frontend": "Pure HTML5, CSS3, JavaScript",
-    "backend": "Node.js (Serverless & Express)",
-    "db_used": "None (Isomorphic JSON & SQLite/MySQL ready)"
+    "name": "Sydney AI Cyber Threat Warning System",
+    "description": "AI-based cyber-threat warning and alert system.",
+    "frontend": "Not Specified",
+    "backend": "AI Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 82,
-    "name": "Local-QR-Code-Studio",
-    "description": "A lightweight, private client-side QR code generator and scanner studio supporting custom colors, logo embedding, error correction, and instant high-res PNG downloads.",
-    "frontend": "HTML5, CSS3, JavaScript",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "BMI Calculator / PISA Application",
+    "description": "BMI calculator and PISA utility application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 83,
-    "name": "portfolio-with-agent",
-    "description": "Interactive personal portfolio website featuring an embedded AI conversational agent, modern animations, and showcase sections.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Node.js (Gemini AI Agent)",
-    "db_used": "None"
+    "name": "VPN Landing Page",
+    "description": "Modern VPN product landing page.",
+    "frontend": "HTML, CSS",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 84,
-    "name": "spvm3-scrap",
-    "description": "Inventory and order management application for reusable industrial scrap. Features customer catalog browsing, cart ordering, administrative stock controls, and PostgreSQL schema.",
-    "frontend": "JavaScript (React)",
-    "backend": "Node.js (Express)",
-    "db_used": "PostgreSQL"
+    "name": "Security Tool",
+    "description": "Cybersecurity diagnostic and protection utility.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 85,
-    "name": "watchful-vision-plan",
-    "description": "Computer vision and surveillance planning platform with visual monitoring controls, perimeter alert tracking, and risk alert dashboards.",
-    "frontend": "TypeScript (React)",
-    "backend": "Node.js / Supabase",
-    "db_used": "PostgreSQL"
+    "name": "Expense Tracker",
+    "description": "Mini personal expense-tracking application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 86,
-    "name": "encode-genius",
-    "description": "Developer utility and encoding toolkit supporting Base64, hashing (MD5/SHA), URI encoding, QR codes, and cryptographic formatting.",
-    "frontend": "TypeScript (React)",
-    "backend": "None (client-side only)",
-    "db_used": "None"
+    "name": "Dataset Quality Monetization System",
+    "description": "Dataset quality evaluation and monetization system.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 87,
-    "name": "hyper-rent-local",
-    "description": "Hyperlocal rental marketplace web application connecting item owners with local renters, featuring booking and status management.",
-    "frontend": "TypeScript (React)",
-    "backend": "Node.js (Express)",
-    "db_used": "PostgreSQL"
+    "name": "Paper Office Resume Analysis",
+    "description": "Document and resume analysis application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 88,
-    "name": "Project-",
-    "description": "Hands-on version control exercise repository demonstrating branching, PR workflows, and collaborative development practices.",
-    "frontend": "Markdown / Git",
-    "backend": "Git",
-    "db_used": "None"
+    "name": "Website Carbon Intelligent Tool",
+    "description": "Website carbon-intelligence and sustainability analyzer.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 89,
-    "name": "Hospital-Management-System-HMS",
-    "description": "A clean, full-stack Hospital Management System featuring a responsive medical web dashboard, an embedded C Backend Program with Windows Sockets (Winsock), and persistent database storage.",
-    "frontend": "HTML5, CSS3, JavaScript",
-    "backend": "C (Winsock / Sockets API)",
-    "db_used": "SQLite / Database Storage"
+    "name": "Skin Care Dialysis App",
+    "description": "AI-assisted skin care analysis application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 90,
-    "name": "Student-Admission-Portal",
-    "description": "A full-stack student admission system built with Python Flask and SQLite. Includes login authentication, a protected admission form, document uploads, and an admin dashboard.",
-    "frontend": "HTML5, CSS3, Bootstrap",
-    "backend": "Python (Flask)",
-    "db_used": "SQLite"
+    "name": "Text-to-Image",
+    "description": "Text-to-image AI generation application.",
+    "frontend": "Not Specified",
+    "backend": "AI Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 91,
-    "name": "salarypredition",
-    "description": "Machine learning-powered employee salary prediction web application based on experience, role, and qualifications using Python and Scikit-Learn regression models.",
-    "frontend": "HTML, CSS, JavaScript",
-    "backend": "Python (Flask), Scikit-Learn",
-    "db_used": "None (Trained model / CSV)"
+    "name": "Smart Attendance System",
+    "description": "Smart attendance tracking application built with FastAPI and React.",
+    "frontend": "React",
+    "backend": "FastAPI",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 92,
-    "name": "Animation-Prompt-Studio",
-    "description": "An interactive playground and curated gallery of modern UI animations built with React and Vite. Browse animations, preview them in real time with interactive controls, and copy battle-tested CSS/JS code.",
-    "frontend": "React 18 (Vite), Tailwind CSS",
-    "backend": "Node.js",
-    "db_used": "None (Client-side JSON)"
+    "name": "File Scanning Application",
+    "description": "File scanning application using FastAPI and React.",
+    "frontend": "React",
+    "backend": "FastAPI",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 93,
-    "name": "Memory-Management-Simulator",
-    "description": "A menu-driven, single-file C program that simulates core operating-system memory management concepts (paging, segmentation, allocation algorithms). Written in portable C99 with no external dependencies.",
-    "frontend": "Console / Terminal UI",
-    "backend": "C (C99 Standard)",
-    "db_used": "None"
+    "name": "OTP Sign-in System",
+    "description": "OTP-based authentication and sign-in system.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 94,
-    "name": "FileCrypt-Pro",
-    "description": "A modern, high-performance web application that encrypts and decrypts files with a password. Works offline and online, powered by your choice of Node.js, Python, cross-platform C, or 100% in-browser Web Crypto API.",
-    "frontend": "HTML5, JavaScript (Web Crypto)",
-    "backend": "Node.js / Python / C",
-    "db_used": "None (Client-side encryption)"
+    "name": "AI Paper Analysis",
+    "description": "AI research paper and document analysis tool.",
+    "frontend": "Not Specified",
+    "backend": "AI Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 95,
-    "name": "fieldshift",
-    "description": "Climate-informed crop rotation decision support powered by NASA POWER Earth observations. Helps smallholder farmers optimize soil health, water efficiency, and crop resilience under changing weather.",
-    "frontend": "HTML5, CSS3, JavaScript",
-    "backend": "Python (FastAPI / Flask)",
-    "db_used": "SQLite / NASA POWER API"
+    "name": "Smart Parking System",
+    "description": "Smart parking slot management application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 96,
-    "name": "Meet-Video-Conferencing-React-FastAPI-SQLite",
-    "description": "Lightweight, self-hosted WebRTC video conferencing app built with React, FastAPI, and SQLite. Features peer-to-peer audio/video mesh, screen sharing, real-time in-meeting chat, and secure authentication.",
-    "frontend": "React, WebRTC, Tailwind CSS",
-    "backend": "Python (FastAPI, WebSockets)",
-    "db_used": "SQLite"
+    "name": "Smart Voice Assistant System",
+    "description": "Voice-activated smart assistant system.",
+    "frontend": "Not Specified",
+    "backend": "Python / AI",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
   },
   {
     "id": 97,
-    "name": "Notes-Management-System",
-    "description": "A secure, private, full-stack notes management application built with React 18 (Vite) on the frontend and Flask (Python 3.10+) with SQLite on the backend. Designed with privacy, data isolation, and markdown support.",
-    "frontend": "React 18 (Vite)",
-    "backend": "Python (Flask 3.10+)",
-    "db_used": "SQLite"
+    "name": "Malware URL Detection",
+    "description": "ML-based malicious URL detection engine.",
+    "frontend": "Not Specified",
+    "backend": "ML Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 98,
+    "name": "Cyber Responding Platform",
+    "description": "Cyber incident response management platform.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 99,
+    "name": "Disk Recovery Tool",
+    "description": "Disk recovery and digital forensics utility.",
+    "frontend": "Desktop UI",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 100,
+    "name": "Foreign Detection Tool",
+    "description": "Forensic / anomaly detection desktop utility.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 101,
+    "name": "Photo Document Desktop",
+    "description": "Desktop photo and document conversion application.",
+    "frontend": "Desktop UI",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 102,
+    "name": "Cyber Intelligent Tool",
+    "description": "Cybersecurity threat intelligence tool.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 103,
+    "name": "Photo Recovery Tool",
+    "description": "Deleted photo recovery utility.",
+    "frontend": "Desktop UI",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 104,
+    "name": "Learning Platform",
+    "description": "Online learning and course platform (in development).",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 105,
+    "name": "Invoice Guideline AI",
+    "description": "AI-powered invoice verification and anomaly guidance tool.",
+    "frontend": "Not Specified",
+    "backend": "AI Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 106,
+    "name": "Cyber Risk Quantification Project",
+    "description": "Cyber risk quantification and security analytics project.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 107,
+    "name": "Quantitative Investment Analysis",
+    "description": "Quantitative investment analysis and modeling project.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 108,
+    "name": "Exam Prediction System",
+    "description": "Student exam outcome prediction application.",
+    "frontend": "Not Specified",
+    "backend": "ML Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 109,
+    "name": "AI Library System",
+    "description": "AI-based intelligent library management project.",
+    "frontend": "Not Specified",
+    "backend": "AI Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 110,
+    "name": "File Scanning System",
+    "description": "File scanning system built with Python.",
+    "frontend": "Not Specified",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 111,
+    "name": "Voice Assistant",
+    "description": "Voice assistance desktop utility.",
+    "frontend": "Not Specified",
+    "backend": "Python / AI",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 112,
+    "name": "Password Generator",
+    "description": "Secure random password generator utility.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 113,
+    "name": "Weather App",
+    "description": "Weather forecast and information application.",
+    "frontend": "Not Specified",
+    "backend": "API Backend",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 114,
+    "name": "Chatting App",
+    "description": "Real-time chat messaging application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 115,
+    "name": "API Key Mini Project",
+    "description": "API key mini project for token handling.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 116,
+    "name": "Mini Game",
+    "description": "Interactive browser mini game.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 117,
+    "name": "Image Mapping Tool",
+    "description": "Interactive image coordinate mapping project.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 118,
+    "name": "To-Do App",
+    "description": "Daily task management app.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 119,
+    "name": "Calculator",
+    "description": "Calculator utility web application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 120,
+    "name": "Clock",
+    "description": "Digital clock and timer utility.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 121,
+    "name": "Photo to WebP Converter (local copy)",
+    "description": "Photo conversion to WebP utility (local workspace build).",
+    "frontend": "Not Specified",
+    "backend": "Python",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 122,
+    "name": "Task App",
+    "description": "Task management application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 123,
+    "name": "Coding Notebook",
+    "description": "Coding notes and developer snippet notebook.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 124,
+    "name": "Code Editor",
+    "description": "Browser-based code editor application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 125,
+    "name": "Chatting Application",
+    "description": "Full real-time messaging chat application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 126,
+    "name": "Car Game",
+    "description": "Interactive 2D car racing game.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 127,
+    "name": "Campus Placement",
+    "description": "Campus placement management application.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 128,
+    "name": "Blog Application",
+    "description": "Full-featured blogging platform.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 129,
+    "name": "API Key Platform / API Key Solution",
+    "description": "API key management platform and developer solution.",
+    "frontend": "Not Specified",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 130,
+    "name": "Mini Operating System",
+    "description": "Educational mini operating system project in C/System Programming.",
+    "frontend": "Not Specified",
+    "backend": "C / System Programming",
+    "db_used": "Not Applicable",
+    "source": "Local System",
+    "visibility": "Local"
+  },
+  {
+    "id": 131,
+    "name": "QR Code Scanner Website",
+    "description": "Web application for scanning and decoding QR codes.",
+    "frontend": "Web UI",
+    "backend": "Not Specified",
+    "db_used": "Not Specified",
+    "source": "Additional",
+    "visibility": "Unspecified"
+  },
+  {
+    "id": 132,
+    "name": "Document Management System",
+    "description": "Document storage and management platform.",
+    "frontend": "React (Suggested)",
+    "backend": "FastAPI/Python (Suggested)",
+    "db_used": "SQLite/MySQL",
+    "source": "Additional",
+    "visibility": "Unspecified"
+  },
+  {
+    "id": 133,
+    "name": "Website SEO Analyzer",
+    "description": "Analyzes websites and produces structured SEO audit reports.",
+    "frontend": "React (Suggested)",
+    "backend": "Python",
+    "db_used": "MySQL",
+    "source": "Additional",
+    "visibility": "Unspecified"
+  },
+  {
+    "id": 134,
+    "name": "Certificate Generator",
+    "description": "Automated PDF certificate generation system.",
+    "frontend": "React (Suggested)",
+    "backend": "Python",
+    "db_used": "SQLite",
+    "source": "Additional",
+    "visibility": "Unspecified"
+  },
+  {
+    "id": 135,
+    "name": "AI Voice Agent – Starter Project",
+    "description": "Starter AI voice-agent application with speech recognition.",
+    "frontend": "React + TypeScript",
+    "backend": "Python + FastAPI",
+    "db_used": "SQLite",
+    "source": "Additional",
+    "visibility": "Unspecified"
   }
 ];
 

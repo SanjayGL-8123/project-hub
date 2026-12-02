@@ -1,6 +1,6 @@
 // ============================================================
 //  Vercel Serverless Function: GET /api/projects
-//  Returns the complete 97 projects dataset with CORS & cache headers
+//  Returns the complete 135 projects dataset with CORS & cache headers
 // ============================================================
 
 const projects = require('../public/projects-data.js');

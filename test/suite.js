@@ -1,12 +1,12 @@
 // ============================================================
-//  Sanjay Project Hub  –  Full Verification & QA Test Suite (97 Projects)
+//  Sanjay Project Hub  –  Full Verification & QA Test Suite (135 Projects)
 //  Author: Sanjay G L
 // ============================================================
 const assert = require('assert');
 const fs     = require('fs');
 const path   = require('path');
 
-console.log('🧪 Starting Sanjay Project Hub QA & Verification Suite (97 Projects)...\n');
+console.log('🧪 Starting Sanjay Project Hub QA & Verification Suite (135 Projects)...\n');
 
 let passedTests = 0;
 let totalTests  = 0;
@@ -25,13 +25,13 @@ function test(name, fn) {
 }
 
 // 1. Dataset Verification
-test('public/projects-data.js loads and contains exactly 97 projects', () => {
+test('public/projects-data.js loads and contains exactly 135 projects', () => {
   const projects = require('../public/projects-data.js');
   assert(Array.isArray(projects), 'projects should be an array');
-  assert.strictEqual(projects.length, 97, `Expected 97 projects, found ${projects.length}`);
+  assert.strictEqual(projects.length, 135, `Expected 135 projects, found ${projects.length}`);
 });
 
-test('All 97 projects have valid required schema fields (IDs 1 through 97)', () => {
+test('All 135 projects have valid required schema fields (IDs 1 through 135)', () => {
   const projects = require('../public/projects-data.js');
   const ids = new Set();
   projects.forEach((p, idx) => {
@@ -44,8 +44,8 @@ test('All 97 projects have valid required schema fields (IDs 1 through 97)', () 
     assert(!ids.has(p.id), `Duplicate project id detected: ${p.id}`);
     ids.add(p.id);
   });
-  assert.strictEqual(ids.size, 97, 'Expected 97 unique project IDs');
-  for (let i = 1; i <= 97; i++) {
+  assert.strictEqual(ids.size, 135, 'Expected 135 unique project IDs');
+  for (let i = 1; i <= 135; i++) {
     assert(ids.has(i), `Missing expected project ID #${i}`);
   }
 });
@@ -54,7 +54,7 @@ test('Removed projects sanjayGL2006 and Sanjay-OS are completely eliminated', ()
   const projects = require('../public/projects-data.js');
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
   const schema = fs.readFileSync(path.join(__dirname, '..', 'schema.sql'), 'utf8');
-  
+
   assert(!projects.some(p => p.name === 'sanjayGL2006'), 'sanjayGL2006 still found in projects-data.js');
   assert(!projects.some(p => p.name === 'Sanjay-OS'), 'Sanjay-OS still found in projects-data.js');
   assert(!html.includes('sanjayGL2006'), 'sanjayGL2006 still found in index.html');
@@ -64,24 +64,27 @@ test('Removed projects sanjayGL2006 and Sanjay-OS are completely eliminated', ()
 });
 
 // 2. SSR Static Pre-rendering Verification
-test('HTML statically pre-renders all 97 project cards in #projectList for search indexing', () => {
+test('HTML statically pre-renders all 135 project cards in #projectList for search indexing', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
   const cardMatches = html.match(/<article class="card" data-id="\d+"/g) || [];
-  assert.strictEqual(cardMatches.length, 97, `Expected 97 static card elements in HTML, found ${cardMatches.length}`);
-  
-  // Verify first and last project cards exist in static HTML
+  assert.strictEqual(cardMatches.length, 135, `Expected 135 static card elements in HTML, found ${cardMatches.length}`);
+
   assert(html.includes('data-id="1"'), 'Card for project #1 missing in static HTML');
-  assert(html.includes('data-id="97"'), 'Card for project #97 missing in static HTML');
-  assert(html.includes('invoice-shield-ai'), 'invoice-shield-ai missing in static HTML');
-  assert(html.includes('spvm3-quick-response-code'), 'spvm3-quick-response-code missing in static HTML');
-  assert(html.includes('Hospital-Management-System-HMS'), 'Hospital-Management-System-HMS missing in static HTML');
-  assert(html.includes('Notes-Management-System'), 'Notes-Management-System missing in static HTML');
+  assert(html.includes('data-id="46"'), 'Card for project #46 missing in static HTML');
+  assert(html.includes('data-id="47"'), 'Card for project #47 missing in static HTML');
+  assert(html.includes('data-id="135"'), 'Card for project #135 missing in static HTML');
+  assert(html.includes('All-in-One-Tester'), 'All-in-One-Tester missing in static HTML');
+  assert(html.includes('Hospital-Management-System-HMS-'), 'Hospital-Management-System-HMS- missing in static HTML');
+  assert(html.includes('Mini Operating System'), 'Mini Operating System missing in static HTML');
+  assert(html.includes('AI Voice Agent – Starter Project'), 'AI Voice Agent – Starter Project missing in static HTML');
 });
 
 // 3. GitHub & Old Email Scrubbing Verification
-test('Zero occurrences of "github" across HTML, JS, data, README, and schema', () => {
+test('Zero occurrences of "github" across HTML, JS, CSS, data, README, and schema', () => {
   const filesToScan = [
     'public/index.html',
+    'public/about.html',
+    'public/styles.css',
     'public/app.js',
     'public/projects-data.js',
     'api/projects.js',
@@ -99,6 +102,7 @@ test('Zero occurrences of "github" across HTML, JS, data, README, and schema', (
 test('Zero occurrences of old email "spvm3techsolution@gmail.com" across active codebase', () => {
   const filesToScan = [
     'public/index.html',
+    'public/about.html',
     'public/app.js',
     'public/projects-data.js',
     'public/404.html',
@@ -113,14 +117,18 @@ test('Zero occurrences of old email "spvm3techsolution@gmail.com" across active 
   });
 });
 
-test('Updated email sanjaygl3006@gmail.com is present in HTML, app.js, and README', () => {
+test('Updated email sanjaygl3006@gmail.com and portfolio https://sanjaygl.vercel.app/ are present', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  const aboutHtml = fs.readFileSync(path.join(__dirname, '..', 'public', 'about.html'), 'utf8');
   const appJs = fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8');
   const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
-  
+
   assert(html.includes('sanjaygl3006@gmail.com'), 'New email missing in index.html');
   assert(appJs.includes('sanjaygl3006@gmail.com'), 'New email missing in app.js');
   assert(readme.includes('sanjaygl3006@gmail.com'), 'New email missing in README.md');
+  assert(html.includes('https://sanjaygl.vercel.app/'), 'Portfolio URL missing in index.html');
+  assert(aboutHtml.includes('https://sanjaygl.vercel.app/'), 'Portfolio URL missing in about.html');
+  assert(aboutHtml.includes('About Sanjay G L &amp; Core Expertise'), 'About heading missing in about.html');
 });
 
 test('FAQ delivery answer states secure ZIP transfer or private download link', () => {
@@ -130,7 +138,7 @@ test('FAQ delivery answer states secure ZIP transfer or private download link', 
 });
 
 // 4. Serverless API verification
-test('api/projects.js serverless function handler returns 97 projects with CORS headers', () => {
+test('api/projects.js serverless function handler returns 135 projects with CORS headers', () => {
   const handler = require('../api/projects.js');
   assert.strictEqual(typeof handler, 'function', 'api/projects.js should export a function');
 
@@ -150,7 +158,7 @@ test('api/projects.js serverless function handler returns 97 projects with CORS 
   };
   handler(mockReq, mockRes);
   assert.strictEqual(statusCode, 200, `Expected 200 status, got ${statusCode}`);
-  assert(Array.isArray(sentData) && sentData.length === 97, `api/projects should return 97 items, got ${sentData?.length}`);
+  assert(Array.isArray(sentData) && sentData.length === 135, `api/projects should return 135 items, got ${sentData?.length}`);
   assert.strictEqual(headers['Access-Control-Allow-Origin'], '*', 'Missing Access-Control-Allow-Origin');
 });
 
@@ -158,7 +166,6 @@ test('api/contact.js handles valid and invalid payloads', () => {
   const handler = require('../api/contact.js');
   assert.strictEqual(typeof handler, 'function', 'api/contact.js should export a function');
 
-  // Valid WhatsApp
   let status1 = null;
   let json1 = null;
   handler({ method: 'POST', body: { project_id: 1, method: 'whatsapp' } }, {
@@ -168,7 +175,6 @@ test('api/contact.js handles valid and invalid payloads', () => {
   assert.strictEqual(status1, 200, 'Valid WhatsApp payload should return 200');
   assert.strictEqual(json1?.ok, true, 'Response should have ok=true');
 
-  // Invalid payload
   let status2 = null;
   handler({ method: 'POST', body: { project_id: null, method: 'invalid' } }, {
     setHeader: () => {},
@@ -178,27 +184,28 @@ test('api/contact.js handles valid and invalid payloads', () => {
 });
 
 // 5. Category and Filter Categorization Test
-test('Category filter classification properly categorizes 97 projects including Full-Stack, C, and Business', () => {
+test('Category filter classification properly categorizes all 135 projects', () => {
   const projects = require('../public/projects-data.js');
+  const isSpecified = val => Boolean(val && !/^(n\/a|none|not specified|not applicable)$/i.test(String(val).trim()));
+
   function getProjectCategory(p) {
     const text = `${p.name} ${p.description} ${p.frontend} ${p.backend} ${p.db_used}`.toLowerCase();
     const cats = [];
     const fe = (p.frontend || '').trim();
     const be = (p.backend || '').trim();
-    const hasFe = p.frontend && p.frontend !== 'N/A' && p.frontend !== 'None';
-    const hasBe = p.backend && p.backend !== 'N/A' && p.backend !== 'None' && !p.backend.includes('client-side only');
+    const hasFe = isSpecified(fe);
+    const hasBe = isSpecified(be) && !be.toLowerCase().includes('client-side');
 
-    if ((hasFe && hasBe) || /\b(full-stack|fullstack|rest api|mern|crud|portal|dashboard|platform|billing|marketplace|management system|e-commerce|conferencing)\b/i.test(text)) {
+    if ((hasFe && hasBe) || /\b(full-stack|fullstack|rest api|mern|crud|portal|dashboard|platform|billing|marketplace|management system|e-commerce|conferencing|application|library|blog|chat)\b/i.test(text)) {
       cats.push('fullstack');
     }
-    if (/\b(ai|ml|yolo|cnn|ocr|deep learning|machine learning|model|classifier|classification|detection|recognition|nlp|vision|fraud|scikit|prediction|predictor|recommendation)\b/i.test(text)) {
+    if (/\b(ai|ml|yolo|cnn|ocr|deep learning|machine learning|model|classifier|classification|detection|recognition|nlp|vision|fraud|scikit|prediction|predictor|recommendation|chatbot|spam|voice|text-to-image|agentic|rag|gemini)\b/i.test(text)) {
       cats.push('ai');
     }
-    if (/\b(cyber|threat|soc|forensics|phish|malicious|vault|auth|security|scanner|keylogger|encryption|steganography|crypto|filecrypt)\b/i.test(text)) {
+    if (/\b(cyber|threat|soc|forensics|phish|malicious|malware|vault|auth|otp|security|scanner|scanning|keylogger|encryption|steganography|crypto|filecrypt|license)\b/i.test(text)) {
       cats.push('cyber');
     }
-    if (/\b(c99|c11|winsock|embedded c|c backend|c program|memory management)\b/i.test(p.description || '') ||
-        /\b(c99|winsock|embedded|simulator)\b/i.test(p.name || '') ||
+    if (/\b(c99|c11|winsock|embedded c|c backend|c program|memory management|c\/system|operating system)\b/i.test(text) ||
         /\b(c|c\+\+|c99)\b/i.test(be) ||
         /^(c|c\+\+|c99)$/i.test(fe)) {
       cats.push('c');
@@ -206,16 +213,16 @@ test('Category filter classification properly categorizes 97 projects including 
     if (/\b(react|typescript|next\.js|vite)\b/i.test(text)) {
       cats.push('react');
     }
-    if (/\b(python|flask|fastapi|django)\b/i.test(text)) {
+    if (/\b(python|flask|fastapi|django|playwright)\b/i.test(text)) {
       cats.push('python');
     }
-    if (/\b(flutter|dart|mobile|android|ios)\b/i.test(text)) {
+    if (/\b(flutter|dart|mobile|android|ios|electron)\b/i.test(text)) {
       cats.push('mobile');
     }
-    if (/\b(billing|invoice|crm|ecommerce|e-commerce|business|scrap|inventory|rental|store|shop|property|dash|manager|crop|saree|automation)\b/i.test(text)) {
+    if (/\b(billing|invoice|crm|ecommerce|e-commerce|business|scrap|inventory|rental|store|shop|property|dash|manager|crop|saree|automation|monetization|seo|attendance|parking|desk|placement|expense)\b/i.test(text)) {
       cats.push('business');
     }
-    if (cats.length === 0 || /\b(tool|utility|converter|generator|calculator|editor|scanner|svg|qr|notes|todo)\b/i.test(text)) {
+    if (cats.length === 0 || /\b(tool|utility|converter|generator|calculator|editor|scanner|svg|qr|notes|todo|to-do|tester|explorer|weather|analyzer|clock|resizing|game)\b/i.test(text)) {
       cats.push('tools');
     }
     return Array.from(new Set(cats));
@@ -230,13 +237,13 @@ test('Category filter classification properly categorizes 97 projects including 
     });
   });
 
-  assert(categoryCounts.fullstack >= 50, `Expected at least 50 fullstack projects, found ${categoryCounts.fullstack}`);
-  assert(categoryCounts.ai > 0, 'AI category should have matching projects');
-  assert(categoryCounts.cyber > 0, 'Cyber category should have matching projects');
-  assert(categoryCounts.c >= 4, `C category should have at least 4 projects, found ${categoryCounts.c}`);
+  assert(categoryCounts.fullstack >= 70, `Expected at least 70 fullstack projects, found ${categoryCounts.fullstack}`);
+  assert(categoryCounts.ai >= 30, `Expected at least 30 AI projects, found ${categoryCounts.ai}`);
+  assert(categoryCounts.cyber >= 10, `Expected at least 10 Cyber projects, found ${categoryCounts.cyber}`);
+  assert(categoryCounts.c >= 5, `C category should have at least 5 projects, found ${categoryCounts.c}`);
   assert(categoryCounts.react > 0, 'React category should have matching projects');
   assert(categoryCounts.python > 0, 'Python category should have matching projects');
-  assert(categoryCounts.mobile > 0, 'Mobile category should have matching projects');
+  assert(categoryCounts.mobile > 0, 'Mobile/Desktop category should have matching projects');
   assert(categoryCounts.business > 0, 'Business category should have matching projects');
 });
 
@@ -278,24 +285,17 @@ test('Search & Card render sanitizes dynamic input and prevents XSS', () => {
 // 7. Accessibility, Semantic Structure & Focus Ring
 test('Single H1 heading, H2 sections, H3 card titles, and accessibility attributes', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
-  
-  // Single H1 check
+
   const h1Matches = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/gi) || [];
   assert.strictEqual(h1Matches.length, 1, `Expected exactly 1 H1 heading on page, found ${h1Matches.length}`);
   assert(h1Matches[0].includes('Sanjay Project Hub – Full-Stack &amp; AI Software Solutions') || h1Matches[0].includes('Sanjay Project Hub – Full-Stack & AI Software Solutions'),
     'H1 text should be "Sanjay Project Hub – Full-Stack & AI Software Solutions"');
 
-  // H2 FAQ
   assert(html.includes('<h2>Frequently Asked Questions</h2>'), 'Missing H2 FAQ title');
-
-  // H3 Card titles
   assert(html.includes('<h3 class="card-title">'), 'Card titles must use H3 for semantic hierarchy');
-
-  // Skip link & Focus rings
   assert(html.includes('class="skip-link"'), 'Missing skip-link for keyboard navigation');
   assert(html.includes(':focus-visible'), 'CSS must specify visible :focus-visible outlines');
 
-  // External link security
   const targetBlanks = html.match(/target="_blank"[^>]*>/g) || [];
   targetBlanks.forEach(tag => {
     assert(tag.includes('rel="noopener noreferrer"'), `target="_blank" link missing rel="noopener noreferrer": ${tag}`);
@@ -330,10 +330,10 @@ test('vercel.json specifies complete security headers including CSP and HSTS', (
   const config = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
   assert.strictEqual(config.version, 2, 'vercel.json version should be 2');
   assert(Array.isArray(config.headers), 'vercel.json should specify security headers');
-  
+
   const headerMap = {};
   config.headers[0].headers.forEach(h => { headerMap[h.key] = h.value; });
-  
+
   assert(headerMap['Content-Security-Policy'], 'Missing Content-Security-Policy header');
   assert(headerMap['Content-Security-Policy'].includes("frame-ancestors 'none'"), 'CSP missing frame-ancestors none');
   assert(headerMap['Strict-Transport-Security'], 'Missing Strict-Transport-Security header');
@@ -347,9 +347,10 @@ test('vercel.json specifies complete security headers including CSP and HSTS', (
 test('All required deployment static files exist in public/ and zero duplicates in root', () => {
   const requiredFiles = [
     'public/index.html',
+    'public/about.html',
+    'public/styles.css',
     'public/app.js',
     'public/projects-data.js',
-    'public/logo.png',
     'public/logo.webp',
     'public/robots.txt',
     'public/sitemap.xml',
@@ -362,9 +363,9 @@ test('All required deployment static files exist in public/ and zero duplicates 
     assert(stat.size > 0, `Asset is empty (0 bytes): ${file}`);
   });
 
-  // Verify duplicate web files are NOT in root
   const forbiddenRootFiles = [
     'index.html',
+    'about.html',
     'app.js',
     'projects-data.js',
     '404.html',

@@ -11,7 +11,7 @@ const fs      = require('fs');
 const app  = express();
 const PORT = process.env.PORT || 3000;
 
-// Load 74 projects from public/projects-data.js
+// Load 135 projects from public/projects-data.js
 let projects = [];
 try {
   projects = require('./public/projects-data.js');
@@ -33,6 +33,10 @@ app.use(express.static(path.join(__dirname)));
 // ── Routes ────────────────────────────────────────────────────
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+app.get('/about', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'about.html'));
 });
 
 // REST API: get projects

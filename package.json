@@ -1,7 +1,7 @@
 {
   "name": "sanjay-project-hub",
   "version": "1.0.0",
-  "description": "Showcase platform for 97 full-stack and AI projects on Sanjay Project Hub by Sanjay G L",
+  "description": "Showcase platform for 135 full-stack and AI projects on Sanjay Project Hub by Sanjay G L",
   "main": "server-local.js",
   "scripts": {
     "build": "echo \"Build completed successfully\"",

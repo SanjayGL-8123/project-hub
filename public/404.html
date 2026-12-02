@@ -2,27 +2,31 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>404 - Page Not Found | Sanjay Project Hub</title>
-  <meta name="description" content="The page you are looking for does not exist on Sanjay Project Hub. Return to browse 97+ full-stack and AI software projects.">
+  <meta name="description" content="The page you are looking for does not exist on Sanjay Project Hub. Return to browse 135+ full-stack and AI software projects.">
   <meta name="robots" content="noindex, follow">
   <link rel="icon" type="image/webp" href="logo.webp">
-  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.webp">
   <style>
     :root {
-      --bg-body: #070b13;
-      --bg-card: #0f172a;
-      --border-color: rgba(56, 189, 248, 0.16);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --bg-body: #090D19;
+      --bg-card: rgba(13, 24, 45, 0.88);
+      --border-color: rgba(183, 110, 121, 0.34);
+      --text-main: #F8FAFC;
+      --text-muted: #8491A8;
+      --accent: #1677FF;
+      --violet: #8427E8;
+      --radius-md: 18px;
+      --radius-sm: 10px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-body);
+      background:
+        radial-gradient(circle at 25% 20%, rgba(22, 119, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 75% 80%, rgba(132, 39, 232, 0.15), transparent 45%),
+        var(--bg-body);
       color: var(--text-main);
       display: flex;
       align-items: center;
@@ -38,18 +42,23 @@
       padding: 48px 32px;
       max-width: 520px;
       width: 100%;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.5);
     }
     .brand-logo {
       width: 64px;
       height: 64px;
       margin-bottom: 20px;
-      border-radius: var(--radius-sm);
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
     }
     .error-code {
       font-size: 64px;
       font-weight: 800;
-      color: var(--accent);
+      background: linear-gradient(135deg, #1677FF, #8427E8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       line-height: 1;
       margin-bottom: 12px;
     }
@@ -69,16 +78,17 @@
       align-items: center;
       gap: 8px;
       background: var(--accent);
-      color: #0b1120;
+      color: #FFFFFF;
       font-weight: 700;
       font-size: 14px;
       padding: 12px 24px;
       border-radius: var(--radius-sm);
       text-decoration: none;
+      box-shadow: 0 8px 22px rgba(22, 119, 255, 0.35);
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
     .btn-home:hover {
-      opacity: 0.92;
+      opacity: 0.94;
       transform: translateY(-2px);
     }
     .btn-home:focus-visible {
@@ -88,12 +98,12 @@
     .contact-links {
       margin-top: 32px;
       padding-top: 24px;
-      border-top: 1px solid var(--border-color);
+      border-top: 1px solid rgba(132, 145, 168, 0.18);
       font-size: 13px;
       color: var(--text-muted);
     }
     .contact-links a {
-      color: var(--accent);
+      color: #4C9AFF;
       text-decoration: none;
       margin: 0 6px;
     }
@@ -104,10 +114,7 @@
 </head>
 <body>
   <main class="error-card">
-    <picture>
-      <source srcset="logo.webp" type="image/webp">
-      <img src="logo.png" alt="Sanjay Project Hub Logo" class="brand-logo" width="64" height="64">
-    </picture>
+    <img src="logo.webp" alt="Sanjay Project Hub Logo" class="brand-logo" width="64" height="64">
     <div class="error-code">404</div>
     <h1>Page Not Found</h1>
     <p>The page or project resource you requested does not exist or has been relocated on Sanjay Project Hub.</p>
@@ -118,6 +125,7 @@
     <div class="contact-links">
       Need assistance? Contact <strong>Sanjay G L</strong>:
       <br>
+      <a href="https://sanjaygl.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio</a> |
       <a href="https://wa.me/918123981877" target="_blank" rel="noopener noreferrer">WhatsApp (+91 8123981877)</a> |
       <a href="mailto:sanjaygl3006@gmail.com">sanjaygl3006@gmail.com</a>
     </div>
